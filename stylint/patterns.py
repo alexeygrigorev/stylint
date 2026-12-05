@@ -217,6 +217,7 @@ BANNED_WORDS: dict[str, str] = {
     "itself": "use sparingly; if it does not change the meaning, drop it",
     "non-negotiable": "drop the corporate-speak; name what is actually required",
     "inspect": "use 'look at' unless this is an exact API/tool word",
+    "babysit": "say what needs monitoring, a response, or manual work",
     "love": "use 'like' or name the concrete reason",
     "shape": "use a concrete word like 'structure', 'version', or name the code directly; keep only for NumPy array shapes",
     "contract": "drop the metaphor; name the concrete thing ('the schema', 'the API', 'the settings'). Keep only for a legal or smart contract",
@@ -937,7 +938,8 @@ OPENER_RE = re.compile(
 BANNED_WORD_SUFFIXES: dict[str, str] = {
     "signal": r"(?:s|ed|ing|ling)?",  # signal, signals, signaled, signaling, signalling
     "gap": r"s?",  # gap, gaps
-    "bite": r"s?",  # bite, bites
+    "bite": r"s?",
+    "babysit": r"(?:s|ting|ter|ters)?",  # bite, bites
     "survive": r"(?:s|d)?",  # survive, survives, survived
     "trap": r"(?:s|ped|ping)?",  # trap, traps, trapped, trapping
     "mirror": r"(?:s|ed|ing)?",

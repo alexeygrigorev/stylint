@@ -190,7 +190,7 @@ def test_banned_phrase_single_line_negative(tmp_path):
     assert not any("banned phrase" in e for e in errors)
 
 
-@pytest.mark.parametrize("word", ["inspect", "love"])
+@pytest.mark.parametrize("word", ["inspect", "love", "babysit", "babysitting"])
 def test_new_banned_words_positive(tmp_path, word):
     root, page = make_page(tmp_path, f"We {word} the result.\n")
     errors = check_page(root, page)
