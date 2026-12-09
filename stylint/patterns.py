@@ -215,6 +215,8 @@ BANNED_WORDS: dict[str, str] = {
     "faithful": "drop the metaphor; describe the concrete match",
     "prose": "use 'text', 'explanation', 'paragraph', or a concrete noun",
     "itself": "use sparingly; if it does not change the meaning, drop it",
+    "honest": "drop the moralizing; say what actually happens ('deadlines', 'a public score', 'peer review')",
+    "honestly": "drop it; it adds nothing and implies the rest is not honest",
     "evidence": "never use it; name the concrete thing ('a link to your repo', 'the screenshot', 'the test output')",
     "non-negotiable": "drop the corporate-speak; name what is actually required",
     "inspect": "use 'look at' unless this is an exact API/tool word",
