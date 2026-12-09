@@ -215,6 +215,7 @@ BANNED_WORDS: dict[str, str] = {
     "faithful": "drop the metaphor; describe the concrete match",
     "prose": "use 'text', 'explanation', 'paragraph', or a concrete noun",
     "itself": "use sparingly; if it does not change the meaning, drop it",
+    "evidence": "never use it; name the concrete thing ('a link to your repo', 'the screenshot', 'the test output')",
     "non-negotiable": "drop the corporate-speak; name what is actually required",
     "inspect": "use 'look at' unless this is an exact API/tool word",
     "babysit": "say what needs monitoring, a response, or manual work",
@@ -229,7 +230,7 @@ BANNED_WORDS: dict[str, str] = {
     "wired": "use a concrete verb: connected, passed, added, configured, called, or name the exact change",
     "wiring": "use a concrete verb: connecting, passing, adding, configuring, calling, or name the exact change",
     "pattern": "drop the word; for regex use 'regex' or 'regular expression', otherwise name the concrete approach, structure, or repeated action",
-    "signal": "use 'show', 'indicate', 'evidence', or name the concrete thing directly",
+    "signal": "use 'show', 'indicate', or name the concrete thing directly",
     "trapped": "data, files, and logs are not 'trapped' - say 'stuck in', 'held in', or describe the concrete problem instead",
     "wrinkle": "drop the cliche; name the complication directly ('one complication is', 'a detail we need to handle')",
     "terse": "use 'short', 'compact', or name what makes them short",
@@ -299,7 +300,7 @@ BANNED_PHRASES: dict[str, str] = {
     "nails it": "use 'works' or name the concrete behavior",
     "marks a pivotal moment": "drop the puffery",
     "turning point": "drop the puffery; name what actually changed",
-    "testament to": "drop the puffery; state the evidence directly",
+    "testament to": "drop the puffery; state the concrete fact directly",
     # Vocabulary soft tells ported from voi-slop-detect-380M
     # (clear-trigger analysis, 2026-11-18).
     "deep dive": "use 'detailed look' / 'in depth', or name what is covered",

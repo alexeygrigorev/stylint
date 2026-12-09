@@ -117,6 +117,8 @@ def test_frontmatter_with_blank_line_is_clean(tmp_path):
         "signals",
         "signaled",
         "signaling",
+        "evidence",
+        "Evidence",
     ],
 )
 def test_banned_word_positive(tmp_path, word):
