@@ -194,6 +194,39 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--highlight",
+        action="store_true",
+        help=(
+            "Show which phrases make each file read as AI to the --slop "
+            "model: the text with a heat colour per word and a ranked list "
+            "of phrases with the score drop when each is deleted. Slow on "
+            "CPU (17 minutes for 460 words on a laptop). Requires the 'slop' extra."
+        ),
+    )
+    parser.add_argument(
+        "--highlight-html",
+        metavar="OUT",
+        default=None,
+        help="With --highlight (implied), also write a self-contained HTML page.",
+    )
+    parser.add_argument(
+        "--highlight-json",
+        metavar="OUT",
+        default=None,
+        help=(
+            "With --highlight (implied), write the score, phrases and "
+            "per-word weights as JSON to OUT ('-' for stdout)."
+        ),
+    )
+    parser.add_argument(
+        "--all-chunks",
+        action="store_true",
+        help=(
+            "With --highlight, analyze every 510-token chunk, not only the "
+            "highest-scoring one (which alone sets the document score)."
+        ),
+    )
+    parser.add_argument(
         "--list-tags",
         action="store_true",
         help="Print all known rule tags and exit.",
@@ -415,6 +448,80 @@ def _run_workflow(args: argparse.Namespace, stage: str) -> int:
     return 0
 
 
+def _run_highlight(args: argparse.Namespace) -> int:
+    """Phrase-level slop highlighting for each file in ``args.paths``."""
+    import json
+
+    from .highlight import format_phrases, highlight_text, render_ansi, render_html
+    from .slop import SlopUnavailableError, _load_engine
+    from .text import strip_frontmatter
+
+    files = [Path(p) for p in args.paths if Path(p).is_file()]
+    missing = [p for p in args.paths if not Path(p).is_file()]
+    if missing or not files:
+        print(
+            "--highlight needs one or more files: "
+            + (", ".join(missing) if missing else "none given"),
+            file=sys.stderr,
+        )
+        return 2
+    if args.highlight_html and len(files) > 1:
+        print("--highlight-html takes a single file.", file=sys.stderr)
+        return 2
+    try:
+        engine = _load_engine()
+    except SlopUnavailableError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+
+    json_stdout = args.highlight_json == "-"
+    color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+
+    def progress(done: int, total: int) -> None:
+        if sys.stderr.isatty():
+            print(f"\r  scored {done}/{total} variants", end="", file=sys.stderr, flush=True)
+
+    reports = []
+    for path in files:
+        body = strip_frontmatter(path.read_text(encoding="utf-8"))
+        result = highlight_text(
+            body, engine=engine, all_chunks=args.all_chunks, progress=progress
+        )
+        if sys.stderr.isatty():
+            print("\r\033[K", end="", file=sys.stderr, flush=True)
+        reports.append({"file": str(path), **result.to_dict()})
+        if args.highlight_html:
+            Path(args.highlight_html).write_text(
+                render_html(body, result, path.name), encoding="utf-8"
+            )
+        if json_stdout:
+            continue
+        chunks = ", ".join(f"{s:.2f}" for s in result.chunk_scores)
+        print(
+            f"{path}: slop score {result.score:.3f} ({result.band}), "
+            f"chunks [{chunks}], {result.variants} variants in {result.seconds:.0f}s\n"
+        )
+        print(render_ansi(body, result.words) if color else body.rstrip("\n"))
+        print(
+            "\nTop phrases (chunk logit drop when deleted; doc score/logit "
+            "drop when deleted alone):"
+        )
+        for line in format_phrases(result):
+            print(line)
+        if args.highlight_html:
+            print(f"\nWrote {args.highlight_html}")
+
+    if args.highlight_json:
+        payload = json.dumps(
+            reports if len(reports) > 1 else reports[0], ensure_ascii=False, indent=1
+        )
+        if json_stdout:
+            print(payload)
+        else:
+            Path(args.highlight_json).write_text(payload + "\n", encoding="utf-8")
+    return 0
+
+
 def main() -> int:
     args = parse_args()
 
@@ -493,6 +600,9 @@ def main() -> int:
             return 2
         print(path.read_text(encoding="utf-8"), end="")
         return 0
+
+    if args.highlight or args.highlight_html or args.highlight_json:
+        return _run_highlight(args)
 
     try:
         config = _load_config(args)

@@ -287,3 +287,24 @@ stylint --slop --slop-threshold 0.25 docs/
 ```
 
 When a file's score meets or exceeds the threshold (default `0.10`), `stylint` emits a `slop-score` finding and runs hierarchical leave-one-out ablation (`slop-trigger` findings) to pinpoint the exact sentences or paragraphs driving the score. The finding also names the model revision. Weights are pinned to a Hugging Face commit (v6, 17 Nov 2026) so scores stay stable; override with `STYLINT_SLOP_REVISION`. Files are stored under `~/.cache/stylint/voi-slop-detect-380M/<revision>`. A matching shared install at `~/.local/share/slop-detect/model` is reused; an older copy there is left in place and used only if the pinned revision cannot be loaded. `STYLINT_SLOP_MODEL_DIR` still points at an explicit directory.
+
+### Phrase highlighter (`--highlight`)
+
+`slop-trigger` names whole sentences. `--highlight` goes down to phrases: it shows which words make the model read the text as AI.
+
+```bash
+stylint --highlight path/to/post.md
+stylint --highlight post.md --highlight-html post.html   # page with a tooltip per word
+stylint --highlight post.md --highlight-json -           # score, phrases, per-word weights
+stylint --highlight --all-chunks long-post.md            # every 510-token chunk, not only the top one
+```
+
+The output has three parts:
+
+- the score line, the same score `--slop` reports;
+- the text with a red background per word, darker for words that push the score up more (only when stdout is a terminal);
+- the top phrases. `chunk logit` is how much the model's logit drops when the phrase is deleted from its chunk. `doc score` and `doc logit` are the drops of the document score when that phrase alone is deleted from the file. The logit is used for ranking because scores near 1.0 barely move.
+
+It uses deletion occlusion: it deletes every clause and every 4- and 8-word window, rescores the chunk, then tries 2, 3 and 5-word windows inside the strongest spans. A word's weight is the mean drop of the windows covering it. On 40 texts scoring 0.75 or more, deleting the top 1, 3 and 5 phrases dropped the score by 0.072, 0.135 and 0.173, against 0.020, 0.044 and 0.072 for random spans of the same length. Gradient methods were no better than random, so they are not included.
+
+It runs on CPU and scores one variant per deleted span (about 400 for a 460-word, two-chunk text), so it is slow: that text took 17.5 minutes on an 8-thread Windows laptop CPU (about 2.6 s per variant), and a 65-word paragraph took 1.5 minutes. Time grows with the length of the top chunk, so run it on the section you are editing. Only the highest-scoring chunk is analyzed unless you pass `--all-chunks`.
