@@ -331,3 +331,19 @@ def test_cli_list_tags_lists_all_tags(monkeypatch, capsys):
     listed = set(output.split())
     expected = {t.value for t in Tag}
     assert listed == expected
+    assert "false-emphasis" in listed
+
+
+def test_every_tag_has_an_explanation(monkeypatch, capsys):
+    from stylint import explanations
+    from stylint.tags import Tag
+
+    explained = set(explanations.all_explanations())
+    assert explained == {t.value for t in Tag}
+
+    monkeypatch.setattr(sys, "argv", ["stylint", "--explain", "false-emphasis"])
+    assert main() == 0
+    out = capsys.readouterr().out
+    assert out.startswith("false-emphasis - ")
+    assert "What changed is recovery." in out
+    assert "What surprised me was" in out

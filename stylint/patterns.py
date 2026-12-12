@@ -160,6 +160,61 @@ EXTRA_CLEFT_RES: tuple[tuple[re.Pattern[str], str], ...] = (
         "field first', 'Only the input changes')",
     ),
 )
+
+# False-emphasis "What <verb>-ed [me / most / PP / the NP] is/was X" slop
+# ("What changed is recovery.", "What mattered is ...", "What surprised me
+# was ..."). Exclude non-inflected -ed words (speed, seed, testbed,
+# Memcached), "used to <infinitive>", bare nouns after an -ed adjective
+# ("What embedded model is used ..."), subordinate clause boundaries
+# ("what changed when the server was ..."), and questions ending in '?'.
+_FALSE_EMPHASIS_NON_PAST_ED = (
+    r"need|seed|feed|speed|weed|deed|reed|heed|bleed|breed|creed|greed|"
+    r"steed|tweed|exceed|proceed|succeed|indeed|moped|biped|quadruped|"
+    r"coed|red|infrared|unwed|newlywed|hundred|hatred|kindred|sacred|"
+    r"memcached|shred|[a-z]*bed|[a-z]*bred|[a-z]*shed|[a-z]*sled"
+)
+_FALSE_EMPHASIS_CLAUSE_STOP = (
+    r"after|before|when|while|since|until|once|because|if|unless|where|"
+    r"that|which|who|whom|whose|whether|though|although|as|and|or|but|"
+    r"is|isn['’]t|was|wasn['’]t|are|aren['’]t|were|weren['’]t"
+)
+_FALSE_EMPHASIS_NP_WORD = rf"(?!(?:{_FALSE_EMPHASIS_CLAUSE_STOP})\b)[a-z0-9][\w'-]*"
+_FALSE_EMPHASIS_PRON = r"(?:me|us|you|him|her|them|it)"
+_FALSE_EMPHASIS_ADV = (
+    r"(?:most|best|more|less|well|here|there|first|next|instead|too|"
+    r"out|up|in|on|off|back|over|away|through|around|[a-z]{3,}ly)"
+)
+_FALSE_EMPHASIS_DET = r"(?:the|a|an|this|that|these|those|my|our|your|its|their|his|her)"
+_FALSE_EMPHASIS_PREP = (
+    r"(?:to|for|with|in|on|at|into|from|about|over|under|across|between|"
+    r"through|around|within|during|behind)"
+)
+_FALSE_EMPHASIS_PP = (
+    rf"{_FALSE_EMPHASIS_PREP}\s+(?:{_FALSE_EMPHASIS_PRON}|this|that|here|there|"
+    rf"(?:{_FALSE_EMPHASIS_DET}\s+)?{_FALSE_EMPHASIS_NP_WORD}"
+    rf"(?:\s+{_FALSE_EMPHASIS_NP_WORD}){{0,2}})"
+)
+_FALSE_EMPHASIS_POST_VERB = (
+    rf"(?:"
+    rf"\s+{_FALSE_EMPHASIS_PRON}(?:\s+{_FALSE_EMPHASIS_ADV})?(?:\s+{_FALSE_EMPHASIS_PP})?"
+    rf"|\s+{_FALSE_EMPHASIS_ADV}(?:\s+{_FALSE_EMPHASIS_PP})?"
+    rf"|\s+{_FALSE_EMPHASIS_PP}"
+    rf"|\s+{_FALSE_EMPHASIS_DET}\s+{_FALSE_EMPHASIS_NP_WORD}"
+    rf"(?:\s+{_FALSE_EMPHASIS_NP_WORD}){{0,2}}"
+    rf")?"
+)
+FALSE_EMPHASIS_RE = re.compile(
+    r"(?:^(?:\s*(?:[-*]|\d+\.)\s+)?|[.!?;:]\s+|(?:\s[-—–]\s|\s*--\s*)"
+    r"|,\s+(?:and|but|so|yet|while|whereas|though|although|because)\s+)"
+    r"(?:(?:[A-Za-z][\w'-]*\s+){0,3}[A-Za-z][\w'-]*,\s+)?"
+    r"(What\s+"
+    r"(?:(?:[a-z]{3,}ly|still|also|just|even|never|always)\s+)?"
+    rf"(?!used\s+to\b)(?!(?:{_FALSE_EMPHASIS_NON_PAST_ED})\b)[a-z]{{2,}}ed\b"
+    rf"{_FALSE_EMPHASIS_POST_VERB}"
+    r"\s+(?:is(?:n['’]t)?|was(?:n['’]t)?)\b)"
+    r"(?=\s*\S)(?![^.!?\n]*\?)",
+    re.IGNORECASE,
+)
 THIS_IS_CODE_LEAD_IN_RE = re.compile(r"^This is\b.*:\s*$")
 
 # Lazy headings starting with "The X". Catches both the bare "## The

@@ -453,6 +453,22 @@ _EXPLANATIONS: dict[str, Explanation] = {
              "The honest tone earned the goodwill."),
         ),
     ),
+    Tag.FALSE_EMPHASIS.value: _E(
+        Tag.FALSE_EMPHASIS.value,
+        "False-emphasis 'What <verb>-ed is/was X' cleft",
+        "A sentence stages a plain fact behind a 'What <verb>-ed is X' or "
+        "'What <verb>-ed was X' pseudo-cleft ('What changed is recovery.', "
+        "'What mattered is ...', 'What surprised me was ...'). This "
+        "false-emphasis framing is a recurring AI-slop tell. Drop the 'What "
+        "<verb>-ed is/was' wrapper and put the real subject and verb first.",
+        (
+            ("What changed is recovery.", "The recovery step changed."),
+            ("What mattered is that the worker restarted cleanly.",
+             "Only clean worker restarts mattered."),
+            ("What surprised me was the cold-start latency.",
+             "The cold-start latency surprised me."),
+        ),
+    ),
     Tag.GERUND_OPENER.value: _E(
         Tag.GERUND_OPENER.value, "Gerund / participial opener",
         "A sentence opens with an -ing participial phrase followed by a "

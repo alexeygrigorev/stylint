@@ -50,6 +50,7 @@ class Tag(str, Enum):
     ANAPHORIC_NO = "anaphoric-no"
     SEMICOLON = "semicolon"
     CLEFT = "cleft"
+    FALSE_EMPHASIS = "false-emphasis"
     GERUND_OPENER = "gerund-opener"
     PAST_TENSE_FRAGMENT = "past-tense-fragment"
     # Paragraph / sentence shape

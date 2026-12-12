@@ -35,6 +35,7 @@ Work through the text in this order.
    - `X is what stops Y` -> `X stops Y`
    - `This is where RAG helps most` -> `RAG helps most here`
    - `What matters is that you narrow the field` -> `Narrow the field`
+   - `What changed is recovery` / `What surprised me was the latency` -> `The recovery step changed` / `The latency surprised me`
 3. Use the common word when the meaning is the same.
    - `conveys` -> `says`, `evaluates` -> `checks`, `demands` -> `needs`
    - `mirrors` -> `matches`, `synthesizes` -> `writes`, `consume` -> `read`

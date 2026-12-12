@@ -2225,5 +2225,178 @@ def test_announcement_register_negative(tmp_path, body):
 def test_plain_prose_has_no_new_tell_flags(tmp_path):
     root, page = make_page(tmp_path, "Plain prose with no special formatting.\n")
     errors = check_page(root, page)
-    for needle in ("en dash", "emoji", "negative parallelism", "announcement-register"):
+    for needle in (
+        "en dash",
+        "emoji",
+        "negative parallelism",
+        "announcement-register",
+        "false-emphasis",
+    ):
         assert not any(needle in e for e in errors), errors
+
+
+# ---------------------------------------------------------------------------
+# False-emphasis cleft: "What <verb>-ed is/was X"
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "body, expected_span",
+    [
+        # The three canonical examples (including is and was forms)
+        ("What changed is recovery.\n", "What changed is"),
+        ("What mattered is that the worker restarted cleanly.\n", "What mattered is"),
+        ("What mattered is ...\n", "What mattered is"),
+        ("What mattered is...\n", "What mattered is"),
+        ("What surprised me was how fast the worker recovered.\n", "What surprised me was"),
+        ("What surprised me was ...\n", "What surprised me was"),
+        ("What surprised me was...\n", "What surprised me was"),
+        # Opposite copula forms (was for changed/mattered, is for surprised)
+        ("What changed was recovery.\n", "What changed was"),
+        ("What mattered was the saved baseline.\n", "What mattered was"),
+        ("What surprised me is the cold-start latency.\n", "What surprised me is"),
+        # Other verbs, pronouns, modifiers, prepositional phrases, direct objects
+        ("What worked is a single SQLite file.\n", "What worked is"),
+        ("What worked was a context manifest.\n", "What worked was"),
+        ("What disappeared is the dread of environment differences.\n", "What disappeared is"),
+        ("What failed was the retry logic.\n", "What failed was"),
+        ("What happened was that the state file got overwritten.\n", "What happened was"),
+        ("What surprised us was the memory footprint.\n", "What surprised us was"),
+        ("What tripped me up was the trailing slash.\n", "What tripped me up was"),
+        ("What mattered most is reliability.\n", "What mattered most is"),
+        ("What mattered most was reliability.\n", "What mattered most was"),
+        ("What really mattered was the baseline.\n", "What really mattered was"),
+        ("What stayed with me was the division of labor.\n", "What stayed with me was"),
+        ("What survived into my own work is the smaller lesson.\n", "What survived into my own work is"),
+        ("What caused the outage was a missing timeout.\n", "What caused the outage was"),
+        # Mid-paragraph, after conjunction / punctuation, bullet item, inline code complement
+        (
+            "We kept the HTTP handler untouched. What changed is recovery.\n",
+            "What changed is",
+        ),
+        (
+            "The API stayed the same, but what changed was recovery.\n",
+            "what changed was",
+        ),
+        (
+            "For our team, what mattered was reliability.\n",
+            "what mattered was",
+        ),
+        (
+            "- What changed is recovery.\n",
+            "What changed is",
+        ),
+        (
+            "What changed is `recovery.py`.\n",
+            "What changed is",
+        ),
+    ],
+)
+def test_false_emphasis_positive(tmp_path, body, expected_span):
+    root, page = make_page(tmp_path, body)
+    errors = check_page(root, page)
+    hits = [e for e in errors if "[false-emphasis]" in e]
+    assert len(hits) == 1, f"expected 1 false-emphasis hit for {body!r}, got {errors!r}"
+    assert f"'{expected_span}'" in hits[0]
+    assert "across lines" not in hits[0]
+
+
+@pytest.mark.parametrize(
+    "body, expected_line, expected_span",
+    [
+        (
+            "What changed\nis recovery.\n",
+            1,
+            "What changed is",
+        ),
+        (
+            "What changed is\nrecovery.\n",
+            1,
+            "What changed is",
+        ),
+        (
+            "What surprised\nme was the cold-start latency.\n",
+            1,
+            "What surprised me was",
+        ),
+        (
+            "---\ntitle: Sample\n---\n\nWe kept the API.\nWhat mattered\nwas recovery.\n",
+            6,
+            "What mattered was",
+        ),
+    ],
+)
+def test_false_emphasis_across_lines(tmp_path, body, expected_line, expected_span):
+    root, page = make_page(tmp_path, body)
+    errors = check_page(root, page)
+    hits = [f for f in errors if f.tag.value == "false-emphasis"]
+    assert len(hits) == 1, f"expected 1 across-lines hit for {body!r}, got {errors!r}"
+    assert hits[0].line == expected_line
+    assert f"'{expected_span}' across lines" in hits[0].message
+
+
+def test_false_emphasis_multiple_in_one_paragraph_without_duplication(tmp_path):
+    body = (
+        "What changed is recovery. What surprised\n"
+        "me was the cold-start latency.\n"
+    )
+    root, page = make_page(tmp_path, body)
+    errors = check_page(root, page)
+    hits = [f for f in errors if f.tag.value == "false-emphasis"]
+    assert len(hits) == 2
+    assert "'What changed is'" in hits[0].message
+    assert "across lines" not in hits[0].message
+    assert "'What surprised me was' across lines" in hits[1].message
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        # Direct questions and passive "What is/was <verb>-ed" forms
+        "What changed?\n",
+        "What mattered?\n",
+        "What surprised me?\n",
+        "What changed in the config?\n",
+        "What changed when the server was restarted?\n",
+        "What belonged to the user was\ndeleted?\n",
+        "What is changed\n",
+        "What is changed?\n",
+        "What was changed\n",
+        "What was changed?\n",
+        "What was changed in the release.\n",
+        # Embedded / indirect clauses and separate clauses after commas/subordinators
+        "We checked what changed when the server was restarted.\n",
+        "- what changed in the article after the diagram was done\n",
+        "- what happened, in order, and why each decision was made\n",
+        "I want to describe what happened, because the sequence of decisions is useful.\n",
+        "The agent did what I asked, and the task was too large for one session.\n",
+        "Ask what the expected effort is.\n",
+        "That is what triggered the alert when the queue was full.\n",
+        # Determiner "What" + -ed adjective + bare noun
+        "What embedded model is best?\n",
+        "What embedded model is used depends on the memory budget.\n",
+        "What shared state was mutated shows up in the trace.\n",
+        "What cached value is returned depends on the TTL.\n",
+        # Non-verb -ed nouns / proper nouns
+        "What speed is safe depends on the disk.\n",
+        "What seed was used is stored in the manifest.\n",
+        "What testbed was chosen is documented.\n",
+        "What Memcached is doing here stays simple.\n",
+        # Subject pronoun between What and <verb>-ed, or "used to" temporal clause
+        "What I wanted was a local index without a separate server.\n",
+        "What we needed was a focused tool that keeps workers running.\n",
+        "What used to be a manual script is now automated.\n",
+        # Quoted speech, inline code, fenced code, and blockquotes
+        'I deleted "What changed is recovery." during editing.\n',
+        "I deleted “What surprised me was the latency.” during editing.\n",
+        "Avoid `What changed is recovery.` in drafts.\n",
+        "Lead-in sentence:\n\n```text\nWhat changed is recovery.\n```\n",
+        "> What changed is recovery.\n",
+    ],
+)
+def test_false_emphasis_negative(tmp_path, body):
+    root, page = make_page(tmp_path, body)
+    errors = check_page(root, page)
+    assert not any("[false-emphasis]" in e for e in errors), (
+        f"unexpected false-emphasis hit for {body!r}: {errors!r}"
+    )

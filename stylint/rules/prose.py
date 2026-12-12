@@ -12,6 +12,7 @@ from ..patterns import (
     COLON_INLINE_LIST_RE,
     CONTRACTION_RES,
     COUNT_LIST_LEAD_RE,
+    FALSE_EMPHASIS_RE,
     FLAT_DEFINITION_DEMO_RE,
     FLAT_DEFINITION_RE,
     FRAGMENT_ABSTRACT_NOUNS,
@@ -61,6 +62,7 @@ __all__ = [
     "ANAPHORIC_NO_RE",
     "CALLOUT_LABELS",
     "COLON_INLINE_LIST_RE",
+    "FALSE_EMPHASIS_RE",
     "LABEL_COLON_OPENER_RE",
     "LIST_HEURISTIC_HINT",
     "PARAGRAPH_MAX_SENTENCES",
@@ -77,6 +79,20 @@ __all__ = [
 def _two_word_opener(sentence: str) -> str:
     words = sentence.split()
     return " ".join(words[:2]).lower() if len(words) >= 2 else ""
+
+
+def _strip_quoted(text: str) -> str:
+    return re.sub(r"“[^”]*”", "", strip_double_quoted(text))
+
+
+def _false_emphasis_message(span: str, *, across_lines: bool = False) -> str:
+    where = " across lines" if across_lines else ""
+    return (
+        f"false-emphasis cleft '{span}'{where} - drop the 'What <verb>-ed "
+        "is/was' staging and state the claim directly ('What changed is "
+        "recovery.' -> 'The recovery step changed.'; 'What surprised me was "
+        "the latency.' -> 'The latency surprised me.')"
+    )
 
 
 def check_paragraph(
@@ -428,6 +444,49 @@ def check_paragraph(
             if not already_flagged:
                 findings.append(Finding(rel, start_line, Tag.CLEFT, cleft_hint))
 
+    # Re-run FALSE_EMPHASIS_RE over the joined paragraph so a false-emphasis
+    # cleft straddling a hard wrap ("What changed\nis recovery." or
+    # "What changed is\nrecovery.") still fires without duplicating matches
+    # that check_prose_line already emitted on a single line.
+    cleaned_line_spans: list[tuple[int, int, int, str]] = []
+    cursor = 0
+    for ln, raw_line in paragraph_lines:
+        cleaned = _strip_quoted(strip_inline_code(strip_link_urls(raw_line)))
+        end = cursor + len(cleaned)
+        cleaned_line_spans.append((cursor, end, ln, cleaned))
+        cursor = end + 1
+    joined_unquoted = " ".join(cleaned for _, _, _, cleaned in cleaned_line_spans)
+    for match in FALSE_EMPHASIS_RE.finditer(joined_unquoted):
+        m_start = match.start(1)
+        # Include at least one trailing non-space character from the
+        # complement so "What changed is\nrecovery." counts as crossing the
+        # wrap even though group(1) ends at "is".
+        tail_match = re.search(r"\S", joined_unquoted[match.end(1):])
+        effective_end = (
+            match.end(1) + tail_match.end() if tail_match else match.end(1)
+        )
+        single_line_hit = False
+        origin_line = start_line
+        for c_start, c_end, ln, cleaned in cleaned_line_spans:
+            if c_start <= m_start <= c_end:
+                origin_line = ln
+                if effective_end <= c_end and any(
+                    m.start(1) == m_start - c_start
+                    for m in FALSE_EMPHASIS_RE.finditer(cleaned)
+                ):
+                    single_line_hit = True
+                break
+        if not single_line_hit:
+            span = " ".join(match.group(1).split())
+            findings.append(
+                Finding(
+                    rel,
+                    origin_line,
+                    Tag.FALSE_EMPHASIS,
+                    _false_emphasis_message(span, across_lines=True),
+                )
+            )
+
     findings.extend(check_register_paragraph(paragraph_lines, rel))
 
     for word in find_gerund_starts(joined):
@@ -505,6 +564,15 @@ def check_prose_line(
                 "pseudo-cleft 'X is what made it Y'; state the cause directly "
                 "('people found it useful because ...', 'the honest tone "
                 "earned the goodwill')",
+            )
+        )
+    for match in FALSE_EMPHASIS_RE.finditer(_strip_quoted(plain)):
+        findings.append(
+            Finding(
+                rel,
+                line_no,
+                Tag.FALSE_EMPHASIS,
+                _false_emphasis_message(match.group(1)),
             )
         )
     for match in META_FRAMING_RE.finditer(plain):
