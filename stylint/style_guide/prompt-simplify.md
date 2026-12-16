@@ -36,9 +36,6 @@ Work through the text in this order.
    - `This is where RAG helps most` -> `RAG helps most here`
    - `What matters is that you narrow the field` -> `Narrow the field`
    - `What changed is recovery` / `What surprised me was the latency` -> `The recovery step changed` / `The latency surprised me`
-   - In an evaluation rubric, replace headings such as `What earns four
-     points` with the score and what the reviewer can check.
-     For example, `4 points: Both runs use the same inputs.`
 3. Use the common word when the meaning is the same.
    - `conveys` -> `says`, `evaluates` -> `checks`, `demands` -> `needs`
    - `mirrors` -> `matches`, `synthesizes` -> `writes`, `consume` -> `read`

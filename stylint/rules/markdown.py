@@ -3,20 +3,17 @@
 from ..patterns import (
     ANGLE_URL_RE,
     BARE_URL_RE,
-    BANNED_PHRASE_PATTERNS,
     DASH_PARENTHETICAL_RE,
     DOUBLE_HYPHEN_RE,
     EMOJI_BULLET_RE,
     ITALIC_RE,
     LINK_RE,
     QUOTE_PUNCTUATION_RE,
-    RUBRIC_SCORE_SCAFFOLD_LABEL,
     SMART_QUOTES,
 )
 from ..models import Finding
 from ..patterns import LIST_ITEM_RE
 from ..tags import Tag
-from ..text import strip_inline_code, strip_link_urls
 
 __all__ = [
     "ANGLE_URL_RE",
@@ -31,13 +28,8 @@ __all__ = [
 ]
 
 
-def check_table_row(line: str, rel, line_no: int) -> list[Finding]:
-    findings = [Finding(rel, line_no, Tag.TABLES, "markdown tables are not used")]
-    label = RUBRIC_SCORE_SCAFFOLD_LABEL
-    pattern, hint = BANNED_PHRASE_PATTERNS[label]
-    if pattern.search(strip_inline_code(strip_link_urls(line))):
-        findings.append(Finding(rel, line_no, Tag.BANNED_PHRASE, f"'{label}' - {hint}"))
-    return findings
+def check_table_row(rel, line_no: int) -> Finding:
+    return Finding(rel, line_no, Tag.TABLES, "markdown tables are not used")
 
 
 def check_markdown_line(line: str, plain: str, line_no: int, rel) -> list[Finding]:

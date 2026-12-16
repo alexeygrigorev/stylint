@@ -343,34 +343,6 @@ def test_banned_phrase_new_general_patterns_positive(tmp_path, body, label):
 @pytest.mark.parametrize(
     "body",
     [
-        "## What earns four points\n",
-        "| Criterion | What earns 4 points |\n| --- | --- |\n| Inputs | Both runs use the same inputs. |\n",
-        "### What gets one point\n",
-    ],
-)
-def test_rubric_score_scaffolding_is_flagged(tmp_path, body):
-    root, page = make_page(tmp_path, body)
-    errors = check_page(root, page)
-    assert any("[banned-phrase] 'what earns N points'" in error for error in errors), errors
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        "4 points: Both runs use the same inputs.\n",
-        "What happens when both runs use the same inputs?\n",
-        "The submission earns four points.\n",
-    ],
-)
-def test_direct_scoring_and_regular_questions_are_preserved(tmp_path, body):
-    root, page = make_page(tmp_path, body)
-    errors = check_page(root, page)
-    assert not any("'what earns N points'" in error for error in errors), errors
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
         "Which skills stay human, and why does it matter?\n",
         "Taste remains uniquely human.\n",
         "Some parts of the job stayed human.\n",
