@@ -379,11 +379,8 @@ def check_page(
                 # Blockquotes are verbatim quoted material (testimonials,
                 # citations). Skip prose-level checks.
                 continue
-            # Table rows hold data (cells with names, dates, URLs,
-            # descriptions). The 'tables are not used' finding still
-            # fires above on the line.startswith('|') branch; here we
-            # skip prose-level inline checks on cell content.
-            errors.append(check_table_row(rel, line_no))
+            # Table cells skip the general prose rules. Check rubric headings here.
+            errors.extend(check_table_row(line, rel, line_no))
             continue
         elif line.lstrip().startswith("<"):
             flush_list_block()

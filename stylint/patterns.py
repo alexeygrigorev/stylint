@@ -470,7 +470,17 @@ BANNED_PHRASES: dict[str, str] = {
 
 # Regex banned phrases. Use these for phrasing families where exact
 # substring matching would miss the pattern.
+RUBRIC_SCORE_SCAFFOLD_LABEL = "what earns N points"
 BANNED_PHRASE_PATTERNS: dict[str, tuple[re.Pattern[str], str]] = {
+    RUBRIC_SCORE_SCAFFOLD_LABEL: (
+        re.compile(
+            r"\bwhat\s+(?:earns|gets|scores)\s+(?:\d+(?:\.\d+)?|"
+            r"zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+points?\b",
+            re.IGNORECASE,
+        ),
+        "state the score and the condition directly "
+        "('4 points: Both runs use the same inputs')",
+    ),
     "teaches us (non-human)": (
         re.compile(
             r"(?<!')\b(?!(?:I|we|he|she|they|you|who|people|instructors?|teachers?|mentors?|ll)\b)"
