@@ -516,6 +516,33 @@ BANNED_PHRASE_PATTERNS: dict[str, tuple[re.Pattern[str], str]] = {
         "saw'); put the content where it belongs and start with the first "
         "real statement",
     ),
+    "pages follow (meta)": (
+        re.compile(
+            r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+"
+            r"(?:pages|articles|sections|items|steps)\s+follow\b",
+            re.IGNORECASE,
+        ),
+        "the reader sees the list itself; announcing that pages follow "
+        "gives no fact and no reason. Drop it, or say what the reader "
+        "does ('You start by multiplying two matrices and finish with "
+        "the SVD')",
+    ),
+    "in reading order (meta)": (
+        re.compile(r"\bin reading order\b", re.IGNORECASE),
+        "a numbered list is in reading order by construction; the phrase "
+        "announces what the numbering already shows. If the order "
+        "matters, name the reason (each page uses the previous one), "
+        "not the order itself",
+    ),
+    "example checks": (
+        re.compile(
+            r"\bexamples?\s+(?:that\s+|which\s+)?checks\b",
+            re.IGNORECASE,
+        ),
+        "an example doesn't check anything; a person or a test checks. "
+        "The phrase lends the example an action it cannot perform. Say "
+        "who does what, or name the thing plainly ('a worked example')",
+    ),
     "close the loop": (
         re.compile(r"\bclos(?:e|es|ed|ing)\s+the\s+loop\b", re.IGNORECASE),
         "drop the cliche; state plainly what now works or what connects to what",
