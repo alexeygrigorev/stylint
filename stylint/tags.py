@@ -45,6 +45,9 @@ class Tag(str, Enum):
     BANNED_PHRASE = "banned-phrase"
     BANNED_OPENER = "banned-opener"
     ABSTRACT_SUBJECT = "abstract-subject"
+    # Animacy (t3060u): an animate-only verb (need, want, decide, ...)
+    # with an inanimate subject (a place, a course, a system, ...).
+    ANIMACY = "animacy"
     # Voice / fragments
     THIRD_PERSON = "third-person"
     ANAPHORIC_NO = "anaphoric-no"

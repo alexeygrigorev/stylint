@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .models import Finding
 from .patterns import *
+from .rules.animacy import check_animacy_line
 from .rules.banned import check_banned_line
 from .rules.code import (
     check_code_block_length,
@@ -333,6 +334,7 @@ def check_page(
             errors.extend(check_heading(line, line_no, rel))
             plain = strip_inline_code(strip_link_urls(line))
             errors.extend(check_banned_line(line, plain, line_no, rel))
+            errors.extend(check_animacy_line(plain, line_no, rel))
             errors.extend(check_register_line(plain, line_no, rel))
             last_heading_line = line_no
             seen_prose_since_heading = False
@@ -428,6 +430,7 @@ def check_page(
         errors.extend(prose_findings)
         now_lets_hits.extend(line_now_lets_hits)
         errors.extend(check_banned_line(line, plain, line_no, rel))
+        errors.extend(check_animacy_line(plain, line_no, rel))
         errors.extend(check_register_line(plain, line_no, rel))
         # Skip HTML markup lines for NLP (attribute strings tag poorly).
         if nlp and not line.lstrip().startswith("<"):

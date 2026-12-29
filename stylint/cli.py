@@ -227,6 +227,35 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--bank-highlight",
+        action="store_true",
+        help=(
+            "Highlight slop-bank patterns in each file: every hit is "
+            "marked in the text and listed with its slop category "
+            "spelled out. Fast (no model). Exits 1 when any hit is "
+            "found. --bank PATH parses that bank file live; otherwise "
+            "the packaged snapshot (tools/bank_build.py) is used."
+        ),
+    )
+    parser.add_argument(
+        "--bank-highlight-html",
+        metavar="OUT",
+        default=None,
+        help="With --bank-highlight (implied), also write a self-contained HTML page.",
+    )
+    parser.add_argument(
+        "--bank-highlight-json",
+        metavar="OUT",
+        default=None,
+        help="With --bank-highlight (implied), write the hits as JSON to OUT ('-' for stdout).",
+    )
+    parser.add_argument(
+        "--bank",
+        metavar="PATH",
+        default=None,
+        help="Path to slop-examples.md for --bank-highlight (live parse).",
+    )
+    parser.add_argument(
         "--list-tags",
         action="store_true",
         help="Print all known rule tags and exit.",
@@ -508,6 +537,14 @@ def _run_highlight(args: argparse.Namespace) -> int:
         )
         for line in format_phrases(result):
             print(line)
+        bank_hits = _bank_hits_for(body, args)
+        if bank_hits:
+            print("\nSlop-bank patterns (phrase - category):")
+            for hit in bank_hits:
+                print(
+                    f'  line {hit.line_no}: "{hit.phrase}"'
+                    f" - {hit.category} [{hit.source}]"
+                )
         if args.highlight_html:
             print(f"\nWrote {args.highlight_html}")
 
@@ -520,6 +557,75 @@ def _run_highlight(args: argparse.Namespace) -> int:
         else:
             Path(args.highlight_json).write_text(payload + "\n", encoding="utf-8")
     return 0
+
+
+def _bank_hits_for(text: str, args: argparse.Namespace):
+    """Bank hits for a text, honouring an optional --bank live parse."""
+    from .bank import find_bank_hits, parse_bank
+
+    entries = None
+    if getattr(args, "bank", None):
+        entries = parse_bank(Path(args.bank).read_text(encoding="utf-8"))
+    return find_bank_hits(text, entries)
+
+
+def _run_bank_highlight(args: argparse.Namespace) -> int:
+    """Slop-bank highlighting for each file in ``args.paths``.
+
+    Every hit is shown highlighted in the text and listed with its
+    slop category spelled out. Exits 1 when any file has a hit.
+    """
+    import dataclasses
+    import json
+
+    from .bank import format_bank_text, render_bank_html
+    from .text import strip_frontmatter
+
+    files = [Path(p) for p in args.paths if Path(p).is_file()]
+    missing = [p for p in args.paths if not Path(p).is_file()]
+    if missing or not files:
+        print(
+            "--bank-highlight needs one or more files: "
+            + (", ".join(missing) if missing else "none given"),
+            file=sys.stderr,
+        )
+        return 2
+    if args.bank_highlight_html and len(files) > 1:
+        print("--bank-highlight-html takes a single file.", file=sys.stderr)
+        return 2
+
+    json_stdout = args.bank_highlight_json == "-"
+    color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+    any_hits = False
+    reports = []
+    for path in files:
+        body = strip_frontmatter(path.read_text(encoding="utf-8"))
+        hits = _bank_hits_for(body, args)
+        any_hits = any_hits or bool(hits)
+        reports.append(
+            {"file": str(path), "hits": [dataclasses.asdict(h) for h in hits]}
+        )
+        if args.bank_highlight_html:
+            Path(args.bank_highlight_html).write_text(
+                render_bank_html(body, hits, path.name), encoding="utf-8"
+            )
+            print(f"Wrote {args.bank_highlight_html}")
+        if json_stdout:
+            continue
+        print(f"{path}: {len(hits)} bank pattern(s)\n")
+        print(format_bank_text(body, hits, ansi=color))
+
+    if args.bank_highlight_json:
+        payload = json.dumps(
+            reports if len(reports) > 1 else reports[0], ensure_ascii=False, indent=1
+        )
+        if json_stdout:
+            print(payload)
+        else:
+            Path(args.bank_highlight_json).write_text(
+                payload + "\n", encoding="utf-8"
+            )
+    return 1 if any_hits else 0
 
 
 def main() -> int:
@@ -601,6 +707,8 @@ def main() -> int:
         print(path.read_text(encoding="utf-8"), end="")
         return 0
 
+    if args.bank_highlight or args.bank_highlight_html or args.bank_highlight_json:
+        return _run_bank_highlight(args)
     if args.highlight or args.highlight_html or args.highlight_json:
         return _run_highlight(args)
 

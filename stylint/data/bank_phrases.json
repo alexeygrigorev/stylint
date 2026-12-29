@@ -1,0 +1,843 @@
+{
+ "generated_from": "/home/hatch/workspace/mira-curriculum/bm/.agents/skills/slop-bank/references/slop-examples.md",
+ "generator": "stylint tools/bank_build.py",
+ "entries": [
+  {
+   "section": "Meta match phrases",
+   "category": "bank entry: Meta match phrases",
+   "phrases": [
+    "This matches my own work."
+   ],
+   "test_text": "This matches my own work."
+  },
+  {
+   "section": "Meta match phrases",
+   "category": "bank entry: Meta match phrases",
+   "phrases": [
+    "This is also how I teach it."
+   ],
+   "test_text": "This is also how I teach it."
+  },
+  {
+   "section": "Closing questions",
+   "category": "bank entry: Closing questions",
+   "phrases": [
+    "How much of your GenAI work is data work?"
+   ],
+   "test_text": "How much of your GenAI work is data work?"
+  },
+  {
+   "section": "Superlative sales phrases and transition filler, 13 Dec 2026",
+   "category": "bank entry: Superlative sales phrases and transition filler, 13 Dec 2026",
+   "phrases": [
+    "It's the fastest complete pass I know."
+   ],
+   "test_text": "It's the fastest complete pass I know."
+  },
+  {
+   "section": "Superlative sales phrases and transition filler, 13 Dec 2026",
+   "category": "bank entry: Superlative sales phrases and transition filler, 13 Dec 2026",
+   "phrases": [
+    "If you want to go deeper, the next cohort starts...",
+    "I also run the AI Engineering Buildcamp."
+   ],
+   "test_text": "If you want to go deeper, the next cohort starts..."
+  },
+  {
+   "section": "Superlative sales phrases and transition filler, 13 Dec 2026",
+   "category": "bank entry: Superlative sales phrases and transition filler, 13 Dec 2026",
+   "phrases": [
+    "One week of work, and you have a complete agent in your portfolio."
+   ],
+   "test_text": "One week of work, and you have a complete agent in your portfolio."
+  },
+  {
+   "section": "Sign-up credit lines, 14 Dec 2026",
+   "category": "bank entry: Sign-up credit lines, 14 Dec 2026",
+   "phrases": [
+    "Sign-ups get $5 in free credits.",
+    "Signing up gets you $X",
+    "New sign-ups get $5 in free credits"
+   ],
+   "test_text": "New sign-ups get $5 in free credits"
+  },
+  {
+   "section": "Sign-up credit lines, 14 Dec 2026",
+   "category": "bank entry: Sign-up credit lines, 14 Dec 2026",
+   "phrases": [
+    "$5 in free credits covers about 15 runs like mine."
+   ],
+   "test_text": "$5 in free credits covers about 15 runs like mine."
+  },
+  {
+   "section": "Research recap contrast lines, 14 Dec 2026",
+   "category": "bank entry: Research recap contrast lines, 14 Dec 2026",
+   "phrases": [
+    "form —"
+   ],
+   "test_text": "form —"
+  },
+  {
+   "section": "Category: smooth negation",
+   "category": "smooth negation",
+   "phrases": [
+    "that line tells a hiring manager nothing about you",
+    ". Alexey, 15 Dec 2026: avoid constructions like",
+    "that line doesn't tell a hiring manager anything about you",
+    "doesn't tell you anything"
+   ],
+   "test_text": "that line doesn't tell a hiring manager anything about you"
+  },
+  {
+   "section": "Category: metaphor",
+   "category": "metaphor",
+   "phrases": [
+    "Those heavy users are your future bill.",
+    "future bill",
+    "Those heavy users will cost you money."
+   ],
+   "test_text": "Those heavy users are your future bill."
+  },
+  {
+   "section": "Category: metaphor",
+   "category": "metaphor",
+   "phrases": [
+    "what survives",
+    "what survives = slop"
+   ],
+   "test_text": "what survives = slop"
+  },
+  {
+   "section": "Category: metaphor",
+   "category": "metaphor",
+   "phrases": [
+    "check stays quiet",
+    "a quiet check",
+    "Say what happens literally instead:",
+    "/"
+   ],
+   "test_text": "Say what happens literally instead:"
+  },
+  {
+   "section": "Category: noun + relative qualifier",
+   "category": "noun + relative qualifier",
+   "phrases": [
+    "requirements you pushed back on"
+   ],
+   "test_text": "requirements you pushed back on"
+  },
+  {
+   "section": "Category: noun + relative qualifier",
+   "category": "noun + relative qualifier",
+   "phrases": [
+    "generated code you rejected"
+   ],
+   "test_text": "generated code you rejected"
+  },
+  {
+   "section": "Category: noun + relative qualifier",
+   "category": "noun + relative qualifier",
+   "phrases": [
+    "prod incidents where you found the cause"
+   ],
+   "test_text": "prod incidents where you found the cause"
+  },
+  {
+   "section": "Category: noun + relative qualifier",
+   "category": "noun + relative qualifier",
+   "phrases": [
+    "a requirement you disagreed with"
+   ],
+   "test_text": "a requirement you disagreed with"
+  },
+  {
+   "section": "Category: noun + relative qualifier",
+   "category": "noun + relative qualifier",
+   "phrases": [
+    "a production problem that you investigated"
+   ],
+   "test_text": "a production problem that you investigated"
+  },
+  {
+   "section": "Category: polished advice phrasing",
+   "category": "polished advice phrasing",
+   "phrases": [
+    "Write those, with numbers when you have them, even rough ones.",
+    "If you have numbers, add them. They do not need to be exact."
+   ],
+   "test_text": "Write those, with numbers when you have them, even rough ones."
+  },
+  {
+   "section": "Category: polished advice phrasing",
+   "category": "polished advice phrasing",
+   "phrases": [
+    "Have examples ready.",
+    "что это такое?"
+   ],
+   "test_text": "Have examples ready."
+  },
+  {
+   "section": "Category: polished interview questions",
+   "category": "polished interview questions",
+   "phrases": [
+    "How do you verify the output, what do you do when it breaks."
+   ],
+   "test_text": "How do you verify the output, what do you do when it breaks."
+  },
+  {
+   "section": "Category: polished interview questions",
+   "category": "polished interview questions",
+   "phrases": [
+    "How do you verify the output"
+   ],
+   "test_text": "How do you verify the output"
+  },
+  {
+   "section": "Category: polished interview questions",
+   "category": "polished interview questions",
+   "phrases": [
+    "what do you do when it breaks"
+   ],
+   "test_text": "what do you do when it breaks"
+  },
+  {
+   "section": "Category: cute result clause",
+   "category": "cute result clause",
+   "phrases": [
+    "so it stopped guessing"
+   ],
+   "test_text": "so it stopped guessing"
+  },
+  {
+   "section": "Category: compressed incident summary",
+   "category": "compressed incident summary",
+   "phrases": [
+    "production broke and you found why"
+   ],
+   "test_text": "production broke and you found why"
+  },
+  {
+   "section": "Category: compressed incident summary",
+   "category": "compressed incident summary",
+   "phrases": [
+    "you found why"
+   ],
+   "test_text": "you found why"
+  },
+  {
+   "section": "Category: works-until construction",
+   "category": "works-until construction",
+   "phrases": [
+    "Never call DELETE\\"
+   ],
+   "test_text": "Never call DELETE\\"
+  },
+  {
+   "section": "Category: repeated filler opening",
+   "category": "repeated filler opening",
+   "phrases": [
+    "tbh",
+    "tbh",
+    "I would not trust the prompt here."
+   ],
+   "test_text": "I would not trust the prompt here."
+  },
+  {
+   "section": "Category: cheaper-than construction",
+   "category": "cheaper-than construction",
+   "phrases": [
+    "It is annoying, but it is cheaper than restoring a table."
+   ],
+   "test_text": "It is annoying, but it is cheaper than restoring a table."
+  },
+  {
+   "section": "Category: explaining the point again in smaller steps",
+   "category": "explaining the point again in smaller steps",
+   "phrases": [
+    "Those heavy users will cost you money.",
+    "and"
+   ],
+   "test_text": "Those heavy users will cost you money."
+  },
+  {
+   "section": "Category: explaining the point again in smaller steps",
+   "category": "explaining the point again in smaller steps",
+   "phrases": [
+    "Reading generated code did not give me that.",
+    "and"
+   ],
+   "test_text": "Reading generated code did not give me that."
+  },
+  {
+   "section": "Category: cute absence phrase",
+   "category": "cute absence phrase",
+   "phrases": [
+    "everyone else barely shows up"
+   ],
+   "test_text": "everyone else barely shows up"
+  },
+  {
+   "section": "Category: invented casual style and echoing the OP (Reddit)",
+   "category": "invented casual style and echoing the OP (Reddit)",
+   "phrases": [
+    "i think trust just takes time. the guy in your post built it in 2 days and needed 3 to 4 weeks next to a human. that's the answer i think."
+   ],
+   "test_text": "i think trust just takes time. the guy in your post built it in 2 days and needed 3 to 4 weeks next to a human. that's the answer i think."
+  },
+  {
+   "section": "Category: score headings framed as questions",
+   "category": "score headings framed as questions",
+   "phrases": [
+    "What earns four points",
+    "What earns 4 points"
+   ],
+   "test_text": "What earns four points"
+  },
+  {
+   "section": "Polished triad that says nothing, 16 Dec 2026",
+   "category": "bank entry: Polished triad that says nothing, 16 Dec 2026",
+   "phrases": [
+    "Alexey in DataOps, 12 Dec 2026:"
+   ],
+   "test_text": "Alexey in DataOps, 12 Dec 2026:"
+  },
+  {
+   "section": "Pattern: polished triad, no context, one template three times",
+   "category": "bank entry: Pattern: polished triad, no context, one template three times",
+   "phrases": [
+    "A compliment tells you someone was friendly."
+   ],
+   "test_text": "A compliment tells you someone was friendly."
+  },
+  {
+   "section": "Pattern: polished triad, no context, one template three times",
+   "category": "bank entry: Pattern: polished triad, no context, one template three times",
+   "phrases": [
+    "A recent workaround tells you how they handle the problem."
+   ],
+   "test_text": "A recent workaround tells you how they handle the problem."
+  },
+  {
+   "section": "Pattern: polished triad, no context, one template three times",
+   "category": "bank entry: Pattern: polished triad, no context, one template three times",
+   "phrases": [
+    "A scheduled trial tells you they have agreed to spend time trying something."
+   ],
+   "test_text": "A scheduled trial tells you they have agreed to spend time trying something."
+  },
+  {
+   "section": "Pattern: polished triad, no context, one template three times",
+   "category": "bank entry: Pattern: polished triad, no context, one template three times",
+   "phrases": [
+    "A <noun> tells you <polished observation>."
+   ],
+   "test_text": "A <noun> tells you <polished observation>."
+  },
+  {
+   "section": "Pattern: polished triad, no context, one template three times",
+   "category": "bank entry: Pattern: polished triad, no context, one template three times",
+   "phrases": [
+    "recent workaround",
+    "scheduled trial"
+   ],
+   "test_text": "recent workaround"
+  },
+  {
+   "section": "Repeated stock phrasing: unfinished project",
+   "category": "bank entry: Repeated stock phrasing: unfinished project",
+   "phrases": [
+    "You bring one idea, a prototype or an unfinished project"
+   ],
+   "test_text": "You bring one idea, a prototype or an unfinished project"
+  },
+  {
+   "section": "Platform format labels and timezone piles",
+   "category": "bank entry: Platform format labels and timezone piles",
+   "phrases": [
+    "Free Lightning Lesson on Maven",
+    "Today at 17:00 CET (11:00 AM ET)"
+   ],
+   "test_text": "Today at 17:00 CET (11:00 AM ET)"
+  },
+  {
+   "section": "Name the material learners use",
+   "category": "bank entry: Name the material learners use",
+   "phrases": [
+    "supporting evidence",
+    "supporting evidence = slop",
+    "Choose the handbook excerpts that answer the question"
+   ],
+   "test_text": "Choose the handbook excerpts that answer the question"
+  },
+  {
+   "section": "Gate as verb",
+   "category": "bank entry: Gate as verb",
+   "phrases": [
+    "gate releases on it"
+   ],
+   "test_text": "gate releases on it"
+  },
+  {
+   "section": "Where Module 2 sits",
+   "category": "bank entry: Where Module 2 sits",
+   "phrases": [
+    "Where Module 2 sits",
+    "where X sits",
+    "2027 curriculum"
+   ],
+   "test_text": "Where Module 2 sits"
+  },
+  {
+   "section": "More <sponsor> can feature",
+   "category": "bank entry: More <sponsor> can feature",
+   "phrases": [
+    "More Astronomer can feature",
+    "as a section heading. Write the plain heading:"
+   ],
+   "test_text": "as a section heading. Write the plain heading:"
+  },
+  {
+   "section": "Everything the project produces is free",
+   "category": "bank entry: Everything the project produces is free",
+   "phrases": [
+    "Everything the project produces is free",
+    "everything X produces",
+    "Everything that I will produce in this project is going to be free."
+   ],
+   "test_text": "Everything that I will produce in this project is going to be free."
+  },
+  {
+   "section": "The project ends with a free course, and this is the format I already use",
+   "category": "bank entry: The project ends with a free course, and this is the format I already use",
+   "phrases": [
+    "and this is the format I already use",
+    "I already run free courses in this format."
+   ],
+   "test_text": "I already run free courses in this format."
+  },
+  {
+   "section": "Agents in Production, With Backups They Cannot Delete",
+   "category": "bank entry: Agents in Production, With Backups They Cannot Delete",
+   "phrases": [
+    "Agents in Production, With Backups They Cannot Delete",
+    "they cannot delete"
+   ],
+   "test_text": "Agents in Production, With Backups They Cannot Delete"
+  },
+  {
+   "section": "Production You Can Recover",
+   "category": "bank entry: Production You Can Recover",
+   "phrases": [
+    "Production You Can Recover, With Agents Working in It",
+    "Noun You Can Verb",
+    "Recoverable Production"
+   ],
+   "test_text": "Production You Can Recover, With Agents Working in It"
+  },
+  {
+   "section": "Each one has a way through",
+   "category": "bank entry: Each one has a way through",
+   "phrases": [
+    "Each one has a way through"
+   ],
+   "test_text": "Each one has a way through"
+  },
+  {
+   "section": "The step that follows",
+   "category": "bank entry: The step that follows",
+   "phrases": [
+    "The step that follows",
+    "the one for the next stage"
+   ],
+   "test_text": "the one for the next stage"
+  },
+  {
+   "section": "Survey takes 5 to 10 minutes",
+   "category": "bank entry: Survey takes 5 to 10 minutes",
+   "phrases": [
+    "Survey takes 5 to 10 minutes"
+   ],
+   "test_text": "Survey takes 5 to 10 minutes"
+  },
+  {
+   "section": "A useful test is who benefits",
+   "category": "bank entry: A useful test is who benefits",
+   "phrases": [
+    "A useful test is who benefits from the attention",
+    "stands on its own",
+    "the company only gains from being associated with good content",
+    "Слоп и ничего не понятно"
+   ],
+   "test_text": "the company only gains from being associated with good content"
+  },
+  {
+   "section": "On our side",
+   "category": "bank entry: On our side",
+   "phrases": [
+    "On our side"
+   ],
+   "test_text": "On our side"
+  },
+  {
+   "section": "What the postings ask for",
+   "category": "bank entry: What the postings ask for",
+   "phrases": [
+    "What the postings ask for"
+   ],
+   "test_text": "What the postings ask for"
+  },
+  {
+   "section": "The pattern that works is",
+   "category": "bank entry: The pattern that works is",
+   "phrases": [
+    "The pattern that works is a cascade",
+    "the pattern that works is X"
+   ],
+   "test_text": "The pattern that works is a cascade"
+  },
+  {
+   "section": "Never leaves",
+   "category": "bank entry: Never leaves",
+   "phrases": [
+    "The data never leaves your VPC",
+    "never"
+   ],
+   "test_text": "The data never leaves your VPC"
+  },
+  {
+   "section": "On its own page",
+   "category": "bank entry: On its own page",
+   "phrases": [
+    "On its own page"
+   ],
+   "test_text": "On its own page"
+  },
+  {
+   "section": "The six pages below",
+   "category": "bank entry: The six pages below",
+   "phrases": [
+    "The six pages below"
+   ],
+   "test_text": "The six pages below"
+  },
+  {
+   "section": "Come after",
+   "category": "bank entry: Come after",
+   "phrases": [
+    "Come after",
+    "on its own page"
+   ],
+   "test_text": "on its own page"
+  },
+  {
+   "section": "Works a Python example",
+   "category": "bank entry: Works a Python example",
+   "phrases": [
+    "Works a Python example",
+    ".",
+    "a Python example ends by checking the reconstruction"
+   ],
+   "test_text": "a Python example ends by checking the reconstruction"
+  },
+  {
+   "section": "Example that ends by",
+   "category": "bank entry: Example that ends by",
+   "phrases": [
+    "Example that ends by",
+    ". The"
+   ],
+   "test_text": "Example that ends by"
+  },
+  {
+   "section": "Six pages follow",
+   "category": "bank entry: Six pages follow",
+   "phrases": [
+    "Six pages follow",
+    "Six pages follow, in reading order",
+    "Follow"
+   ],
+   "test_text": "Six pages follow, in reading order"
+  },
+  {
+   "section": "In reading order",
+   "category": "bank entry: In reading order",
+   "phrases": [
+    "In reading order",
+    "Six pages follow, in reading order"
+   ],
+   "test_text": "Six pages follow, in reading order"
+  },
+  {
+   "section": "A Python example checks",
+   "category": "bank entry: A Python example checks",
+   "phrases": [
+    "A Python example checks",
+    "an example that checks",
+    "or just"
+   ],
+   "test_text": "A Python example checks"
+  },
+  {
+   "section": "This article also writes",
+   "category": "bank entry: This article also writes",
+   "phrases": [
+    "This article also writes"
+   ],
+   "test_text": "This article also writes"
+  },
+  {
+   "section": "One instruction covers",
+   "category": "bank entry: One instruction covers",
+   "phrases": [
+    "One instruction covers most of the remaining cases",
+    "Covers"
+   ],
+   "test_text": "One instruction covers most of the remaining cases"
+  },
+  {
+   "section": "The full rollout is where permissions break",
+   "category": "bank entry: The full rollout is where permissions break",
+   "phrases": [
+    "The full rollout is where permissions break"
+   ],
+   "test_text": "The full rollout is where permissions break"
+  },
+  {
+   "section": "\"What it says does not match what I expect\"",
+   "category": "bank entry: \"What it says does not match what I expect\"",
+   "phrases": [
+    "What it says does not match what I expect"
+   ],
+   "test_text": "What it says does not match what I expect"
+  },
+  {
+   "section": "\"What it says does not match what I expect\"",
+   "category": "bank entry: \"What it says does not match what I expect\"",
+   "phrases": [
+    "What it says does not match what I expect for this cohort",
+    "what it says"
+   ],
+   "test_text": "What it says does not match what I expect for this cohort"
+  },
+  {
+   "section": "Announcing the answer instead of answering",
+   "category": "bank entry: Announcing the answer instead of answering",
+   "phrases": [
+    "Thank you for the questions. I answer them one by one."
+   ],
+   "test_text": "Thank you for the questions. I answer them one by one."
+  },
+  {
+   "section": "One point in several vague sentences, and verdict phrases with no content",
+   "category": "bank entry: One point in several vague sentences, and verdict phrases with no content",
+   "phrases": [
+    "Two negations and a"
+   ],
+   "test_text": "Two negations and a"
+  },
+  {
+   "section": "One point in several vague sentences, and verdict phrases with no content",
+   "category": "bank entry: One point in several vague sentences, and verdict phrases with no content",
+   "phrases": [
+    "the company counts"
+   ],
+   "test_text": "the company counts"
+  },
+  {
+   "section": "One point in several vague sentences, and verdict phrases with no content",
+   "category": "bank entry: One point in several vague sentences, and verdict phrases with no content",
+   "phrases": [
+    "a real part of how you build the business",
+    "A real part"
+   ],
+   "test_text": "a real part of how you build the business"
+  },
+  {
+   "section": "One point in several vague sentences, and verdict phrases with no content",
+   "category": "bank entry: One point in several vague sentences, and verdict phrases with no content",
+   "phrases": [
+    "You use them anyway, they are yours.",
+    "you use them anyway"
+   ],
+   "test_text": "You use them anyway, they are yours."
+  },
+  {
+   "section": "Empty reassurance about the reader",
+   "category": "bank entry: Empty reassurance about the reader",
+   "phrases": [
+    "Everyone uses what they already know.",
+    "это слоп и его убираем"
+   ],
+   "test_text": "Everyone uses what they already know."
+  },
+  {
+   "section": "\"What ... is ...\" fronting",
+   "category": "bank entry: \"What ... is ...\" fronting",
+   "phrases": [
+    "What ... is ..."
+   ],
+   "test_text": "What ... is ..."
+  },
+  {
+   "section": "\"What ... is ...\" fronting",
+   "category": "bank entry: \"What ... is ...\" fronting",
+   "phrases": [
+    "What has no formula is whether a company qualifies.",
+    "What",
+    "The same shape covers",
+    "What counts is...",
+    "What you need is..."
+   ],
+   "test_text": "What has no formula is whether a company qualifies."
+  },
+  {
+   "section": "Invented metaphor for a rule",
+   "category": "bank entry: Invented metaphor for a rule",
+   "phrases": [
+    "The line is whether you used the course content at all."
+   ],
+   "test_text": "The line is whether you used the course content at all."
+  },
+  {
+   "section": "\"X is yours\" assignment",
+   "category": "bank entry: \"X is yours\" assignment",
+   "phrases": [
+    "X is yours"
+   ],
+   "test_text": "X is yours"
+  },
+  {
+   "section": "\"X is yours\" assignment",
+   "category": "bank entry: \"X is yours\" assignment",
+   "phrases": [
+    "The costs of registering a company in India are yours.",
+    "is yours",
+    "is yours / are yours"
+   ],
+   "test_text": "The costs of registering a company in India are yours."
+  },
+  {
+   "section": "\"What the course covered\" as a heading",
+   "category": "bank entry: \"What the course covered\" as a heading",
+   "phrases": [
+    "What the course covered"
+   ],
+   "test_text": "What the course covered"
+  },
+  {
+   "section": "\"What the course covered\" as a heading",
+   "category": "bank entry: \"What the course covered\" as a heading",
+   "phrases": [
+    "What the course covered",
+    "Course syllabus",
+    "Course syllabus",
+    "Modules",
+    "Curriculum"
+   ],
+   "test_text": "What the course covered"
+  },
+  {
+   "section": "\"Premium is a path\"",
+   "category": "bank entry: \"Premium is a path\"",
+   "phrases": [
+    "Premium is a path"
+   ],
+   "test_text": "Premium is a path"
+  },
+  {
+   "section": "\"Premium is a path\"",
+   "category": "bank entry: \"Premium is a path\"",
+   "phrases": [
+    "Premium is a path, not separate workshops",
+    "Is a path",
+    "a path",
+    "a journey"
+   ],
+   "test_text": "Premium is a path, not separate workshops"
+  },
+  {
+   "section": "\"We confirm it per proposal rather than in general\"",
+   "category": "bank entry: \"We confirm it per proposal rather than in general\"",
+   "phrases": [
+    "We confirm it per proposal rather than in general"
+   ],
+   "test_text": "We confirm it per proposal rather than in general"
+  },
+  {
+   "section": "\"We confirm it per proposal rather than in general\"",
+   "category": "bank entry: \"We confirm it per proposal rather than in general\"",
+   "phrases": [
+    "Q1 availability depends on the format and the week, so we confirm it per proposal rather than in general"
+   ],
+   "test_text": "Q1 availability depends on the format and the week, so we confirm it per proposal rather than in general"
+  },
+  {
+   "section": "\"A project of your own\"",
+   "category": "bank entry: \"A project of your own\"",
+   "phrases": [
+    "A project of your own"
+   ],
+   "test_text": "A project of your own"
+  },
+  {
+   "section": "\"A project of your own\"",
+   "category": "bank entry: \"A project of your own\"",
+   "phrases": [
+    "Of your own",
+    ". Never write",
+    ",",
+    "of their own"
+   ],
+   "test_text": ". Never write"
+  },
+  {
+   "section": "\"Host its podcast\"",
+   "category": "bank entry: \"Host its podcast\"",
+   "phrases": [
+    "Host its podcast"
+   ],
+   "test_text": "Host its podcast"
+  },
+  {
+   "section": "\"Host its podcast\"",
+   "category": "bank entry: \"Host its podcast\"",
+   "phrases": [
+    "host its podcast",
+    "its",
+    "I host the DataTalks.Club podcast"
+   ],
+   "test_text": "I host the DataTalks.Club podcast"
+  },
+  {
+   "section": "\"Neither has a ...\"",
+   "category": "bank entry: \"Neither has a ...\"",
+   "phrases": [
+    "Neither has a ..."
+   ],
+   "test_text": "Neither has a ..."
+  },
+  {
+   "section": "\"Neither has a ...\"",
+   "category": "bank entry: \"Neither has a ...\"",
+   "phrases": [
+    "Tenkoko and Keddy's sound like a good test run, since both businesses already operate and neither has a well built system yet",
+    "neither has a ...",
+    "well built system"
+   ],
+   "test_text": "Tenkoko and Keddy's sound like a good test run, since both businesses already operate and neither has a well built system yet"
+  },
+  {
+   "section": "Animate action attributed to an inanimate subject",
+   "category": "bank entry: Animate action attributed to an inanimate subject",
+   "phrases": [
+    "If the first place needs you every day, don't start a second one.",
+    "People act, things do not",
+    "If you need the first place every day, don't start a second one.",
+    "the system decides",
+    "the course takes you through the project",
+    "the newsletter wants you to sign up"
+   ],
+   "test_text": "If the first place needs you every day, don't start a second one."
+  }
+ ]
+}

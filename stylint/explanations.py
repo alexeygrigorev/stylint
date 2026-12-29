@@ -413,6 +413,28 @@ _EXPLANATIONS: dict[str, Explanation] = {
         note="Specific patterns under this tag: "
              + ", ".join(sorted(ABSTRACT_SUBJECT_LABELS)) + ".",
     ),
+    Tag.ANIMACY.value: _E(
+        Tag.ANIMACY.value, "Animate action attributed to an inanimate subject",
+        "An animate-only verb (need, want, decide, try, hope, believe "
+        "and their kin) has an inanimate subject: a place, a channel, a "
+        "system, a course, a document. Things do not need, want or "
+        "decide; people do (standing correction t3060u: 'People act, "
+        "things do not'). The fix is to make a person or 'we' the "
+        "subject of the sentence.",
+        (
+            ("If the first place needs you every day, don't start a second one.",
+             "If you need the first place every day, don't start a second one."),
+            ("The system decides when to retry.",
+             "We set the retry rule; the code retries on a timer."),
+            ("The newsletter wants you to sign up.",
+             "We ask you to sign up in the newsletter."),
+        ),
+        note="The check is lexicon-based and precision-first: it fires "
+             "only when the subject head is a known inanimate noun, so "
+             "an animacy violation with an unlisted subject still "
+             "needs the manual pass. Person, company and organisation "
+             "subjects never fire.",
+    ),
     Tag.THIRD_PERSON.value: _E(
         Tag.THIRD_PERSON.value, "Third-person self-reference",
         "The author's name (set via --author-name, default 'Alexey') appears "
