@@ -838,6 +838,24 @@
     "the newsletter wants you to sign up"
    ],
    "test_text": "If the first place needs you every day, don't start a second one."
+  },
+  {
+   "section": "\"The point still stands\"",
+   "category": "bank entry: \"The point still stands\"",
+   "phrases": [
+    "The point still stands"
+   ],
+   "test_text": "The point still stands"
+  },
+  {
+   "section": "\"The point still stands\"",
+   "category": "bank entry: \"The point still stands\"",
+   "phrases": [
+    "The point still stands",
+    "The point from November also still stands.",
+    "A BoxLite walkthrough for our audience is a sponsored format for us."
+   ],
+   "test_text": "A BoxLite walkthrough for our audience is a sponsored format for us."
   }
  ]
 }
