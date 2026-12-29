@@ -835,7 +835,11 @@
     "If you need the first place every day, don't start a second one.",
     "the system decides",
     "the course takes you through the project",
-    "the newsletter wants you to sign up"
+    "the newsletter wants you to sign up",
+    "A window that's too small cuts the answer off from its context.",
+    "If I make it too small, the answer is cut off from its context.",
+    "cut",
+    "window"
    ],
    "test_text": "If the first place needs you every day, don't start a second one."
   },
@@ -856,6 +860,24 @@
     "A BoxLite walkthrough for our audience is a sponsored format for us."
    ],
    "test_text": "A BoxLite walkthrough for our audience is a sponsored format for us."
+  },
+  {
+   "section": "\"You'll just have X\" flat restatement",
+   "category": "bank entry: \"You'll just have X\" flat restatement",
+   "phrases": [
+    "You'll just have X"
+   ],
+   "test_text": "You'll just have X"
+  },
+  {
+   "section": "\"You'll just have X\" flat restatement",
+   "category": "bank entry: \"You'll just have X\" flat restatement",
+   "phrases": [
+    "If the first place needs you every day, don't start a second one. You'll just have two things to do every day.",
+    "you'll just have X",
+    "Make the first one repeatable first. Then you can try a second one."
+   ],
+   "test_text": "If the first place needs you every day, don't start a second one. You'll just have two things to do every day."
   }
  ]
 }
