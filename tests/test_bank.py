@@ -77,7 +77,67 @@ VARIANTS = [
     ("If you want to go deeper, join the cohort.", "transition filler"),
     ("Everyone else barely shows up on Fridays.", "cute absence phrase"),
     ("It is the fastest review I know.", "superlative sales phrase"),
+    # Lens 50 (2026-12-30): classes generalized from the bank's own
+    # later entries and from the stylint / workshop / writing-
+    # assistant / buildcamp pipelines folded into the bank.
+    ("The second example checks the totals at the end.", "inanimate subject"),
+    ("The article writes the formula in two forms.", "inanimate subject"),
+    ("My point still stands.", "inanimate subject"),
+    ("The lesson works a small example in class.", "wrapper verb"),
+    ("## More Nebius can feature", "More X can feature"),
+    ("## What the job ads ask for", "promises the content"),
+    ("Below you will find the three files.", "announcing its own structure"),
+    ("Here we cover the second migration step.", "announcing its own structure"),
+    ("Anna Berg, a data engineer at Shopify, joins the DataTalks.Club podcast to talk about agents.", "announcement template"),
+    ("Join us live on Friday at 17:00 Berlin time.", "announcement template"),
+    ("The goal is to ship in March.", "announcing the answer"),
+    ("It's worth noting that the agent ignored the lint config.", "throat-clearing"),
+    ("The update renames the tool, highlighting its importance.", "trailing '-ing' clause"),
+    ("Here's the catch: the API needs a paid key.", "dramatic reveal filler"),
+    ("The alarm stayed quiet all night.", "stays quiet"),
 ]
+
+
+# Clean sentences that merely resemble a lens-50 pattern's shape.
+# None of them may be flagged: a pattern that fires here is too
+# wide, however well it does on the variants above.
+CLEAN_CONTROLS = [
+    "The test checks the reconstruction against the factors.",
+    "The example checks out in practice and matches the book.",
+    "The author writes the article in matrix form.",
+    "The old tower still stands over the harbour.",
+    "The meeting point still stands at the corner by the station.",
+    "The example works on Python 3.12.",
+    "She works a night shift at the hospital.",
+    "## More examples from the last cohort",
+    "## What the postings list",
+    "The postings ask for experience with dbt.",
+    "The list below shows the files we changed.",
+    "After the break, a short quiz follows.",
+    "She joins the call at nine.",
+    "Join us for the workshop on Friday.",
+    "His goal is to finish by May.",
+    "The answer is 42, as the notebook shows.",
+    "Let me check the file first.",
+    "It's worth saving the file before you close it.",
+    "Here's the file you asked for.",
+    "The bottom line of the table shows the total for March.",
+    "He left early, reflecting the mood of the room.",
+    "The report ends with a chart, highlighting the two failed tests.",
+    "The catch in the plan is the paid key.",
+    "There's a twist at the end of the film.",
+    "The check reported two failures.",
+    "It stayed quiet in the hall all evening.",
+]
+
+
+@pytest.mark.parametrize("sentence", CLEAN_CONTROLS)
+def test_lens50_patterns_do_not_flag_clean_controls(sentence):
+    hits = find_bank_hits(sentence, entries=[])
+    assert hits == [], (
+        f"clean control flagged: {sentence!r} -> "
+        f"{[(h.phrase, h.category) for h in hits]}"
+    )
 
 
 @pytest.mark.parametrize("sentence,category", VARIANTS)

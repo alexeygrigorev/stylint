@@ -319,6 +319,104 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         r"\bhost its\b",
         "bank: 'Host its podcast' (2026-12-28)",
     ),
+    _p(
+        "example-checks",
+        ANIMACY_CATEGORY,
+        r"\bexamples?\s+(?:(?:that|which)\s+)?checks\b(?!\s+out\b)",
+        "bank: 'A Python example checks' (2026-12-26); an example does not check anything, a person or a test does",
+    ),
+    _p(
+        "article-writes",
+        ANIMACY_CATEGORY,
+        r"\barticles?\s+(?:also\s+)?(?:(?:that|which)\s+)?writes\b",
+        "bank: 'This article also writes' (2026-12-26); an article does not write anything, a person does",
+    ),
+    _p(
+        "point-still-stands",
+        ANIMACY_CATEGORY,
+        r"\b(?:the|my|that|this)\s+(?:[\w'-]+\s+)?point\s+"
+        r"(?:[\w'-]+\s+){0,3}?still\s+stands\b(?=\s*[.,;]|\s*$)",
+        "bank: 'The point still stands' (2026-12-29); a point cannot stand its ground, people hold positions",
+    ),
+    _p(
+        "works-an-example",
+        "wrapper verb doing no work ('works an example')",
+        r"\bworks?\s+(?:a|an|the)\s+(?:[\w'-]+\s+)?examples?\b",
+        "bank: 'Works a Python example' (2026-12-26); nobody works an example, an example is given, shown or run",
+    ),
+    _p(
+        "more-can-feature",
+        "'More X can feature' heading: narration instead of naming the topics",
+        r"^#{1,6}\s+More\s+[\w'-]+\s+can\s+feature\b",
+        "bank: 'More <sponsor> can feature' (2026-12-17)",
+    ),
+    _p(
+        "what-ask-for-heading",
+        "heading that promises the content instead of giving it ('What the postings ask for')",
+        r"^#{1,6}\s+What\s+the\s+(?:[\w'-]+\s+){1,3}?(?:asks?\s+for|asked\s+for)\b",
+        "bank: 'What the postings ask for' (2026-12-22)",
+    ),
+    _p(
+        "structure-meta-narration",
+        "text announcing its own structure",
+        r"\bwhat follows is\b|\bbelow you will find\b"
+        r"|\bthe next few paragraphs\b|\bas we shall see\b"
+        r"|(?:^|[.!?]\s+)here,?\s+we(?:'ll|\s+will)?\s+"
+        r"(?:cover|list|explain|go over|walk through|talk about)\b"
+        r"|(?:^|[.!?]\s+)(?:Below|Above),\s",
+        "bank: structure-announcement rule (2026-12-26), extended 2026-12-30 with stylint's banned meta-narration phrases",
+    ),
+    _p(
+        "guest-announcement",
+        "announcement template: the smooth announcement register",
+        r"\bjoins?\s+the\s+[^!?\n]{3,60}?\b(?:podcast|course|workshop|webinar|session|stream)\b",
+        "bank: 'Announcement templates' (2026-12-30); stylint announcement-register patterns (2026-11-18)",
+    ),
+    _p(
+        "join-us-live",
+        "announcement template: the smooth announcement register",
+        r"\bjoin us live on\b",
+        "bank: 'Announcement templates' (2026-12-30); stylint announcement-register patterns (2026-11-18)",
+    ),
+    _p(
+        "verdict-preamble",
+        "announcing the answer instead of answering: a preamble that stages the answer",
+        r"\bthe (?:short|long|longer) answer is\b|\bthe point is\b"
+        r"|\bthe (?:goal|idea|intent) is\b"
+        r"|\blet me (?:tell you|explain)\b",
+        "bank: 'Answer and verdict preambles' (2026-12-30) and 'Announcing the answer instead of answering' (2026-12-27); stylint banned phrases",
+    ),
+    _p(
+        "throat-clearing",
+        "throat-clearing announcement: staging a point instead of making it",
+        r"\bit['’]?s worth (?:noting|mentioning)\b"
+        r"|\blet['’]?s be clear:\s|\bhere['’]?s the thing\b"
+        r"|\bto put it plainly\b|\bput simply,\s"
+        r"|(?:^|[.!?]\s+)bottom line:\s",
+        "bank: 'Throat-clearing announcements' (2026-12-30); workshop pipeline empty-rhetoric pass, kind 1",
+    ),
+    _p(
+        "trailing-ing-clause",
+        "trailing '-ing' clause that adds no fact",
+        r",\s+(?:highlighting|reflecting|emphasizing|underscoring|showcasing)"
+        r"\s+(?:its|the)\s+(?:[\w'-]+\s+)?"
+        r"(?:importance|value|trend|growth|significance|role|popularity)\b",
+        "bank: 'Trailing -ing clause' (2026-12-30); telegram writing assistant curation guide and stylint polish guide",
+    ),
+    _p(
+        "dramatic-reveal",
+        "dramatic reveal filler: staging a reveal instead of stating the difference",
+        r"\bhere['’]?s the catch\b"
+        r"|(?:\bbut there['’]?s a twist\b|\bthere['’]?s a twist:)",
+        "bank: 'Dramatic reveal filler' (2026-12-30); AI Engineering Buildcamp styling guide and stylint banned phrases",
+    ),
+    _p(
+        "quiet-check",
+        "metaphor for a check that does not report anything ('stays quiet')",
+        r"\b(?:checks?|tests?|alarms?|monitors?|scans?)\s+"
+        r"(?:stays?|stayed|remains?|remained)\s+quiet\b",
+        "bank: category 'metaphor' (2026-12-17), 'check stays quiet'",
+    ),
 )
 
 

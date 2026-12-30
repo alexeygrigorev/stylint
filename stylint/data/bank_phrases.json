@@ -875,6 +875,142 @@
     "Make the first one repeatable first. Then you can try a second one."
    ],
    "test_text": "If the first place needs you every day, don't start a second one. You'll just have two things to do every day."
+  },
+  {
+   "section": "\"The standalone gives you a full email\"",
+   "category": "bank entry: \"The standalone gives you a full email\"",
+   "phrases": [
+    "The standalone gives you a full email"
+   ],
+   "test_text": "The standalone gives you a full email"
+  },
+  {
+   "section": "\"The standalone gives you a full email\"",
+   "category": "bank entry: \"The standalone gives you a full email\"",
+   "phrases": [
+    "The standalone gives you a full email about Belvedere on a date that suits you in January or February",
+    "The standalone email contains only your sponsored integration and nothing else, and it goes out on a date that suits you in January or February.",
+    "Entirely about X"
+   ],
+   "test_text": "The standalone email contains only your sponsored integration and nothing else, and it goes out on a date that suits you in January or February."
+  },
+  {
+   "section": "\"All three can run in January and February\"",
+   "category": "bank entry: \"All three can run in January and February\"",
+   "phrases": [
+    "All three can run in January and February"
+   ],
+   "test_text": "All three can run in January and February"
+  },
+  {
+   "section": "\"All three can run in January and February\"",
+   "category": "bank entry: \"All three can run in January and February\"",
+   "phrases": [
+    "All three can run in January and February",
+    "we can schedule all three in January and February"
+   ],
+   "test_text": "we can schedule all three in January and February"
+  },
+  {
+   "section": "Answer and verdict preambles (2026-12-30)",
+   "category": "bank entry: Answer and verdict preambles (2026-12-30)",
+   "phrases": [
+    "The short answer is yes.",
+    "the short answer",
+    "the long answer",
+    "the longer answer",
+    "the point is",
+    "the goal is",
+    "the idea is",
+    "the intent is",
+    "let me tell you",
+    "let me explain"
+   ],
+   "test_text": "The short answer is yes."
+  },
+  {
+   "section": "Throat-clearing announcements (2026-12-30)",
+   "category": "bank entry: Throat-clearing announcements (2026-12-30)",
+   "phrases": [
+    "It's worth noting that the agent ignored the lint config.",
+    "it's worth noting",
+    "it's worth mentioning",
+    "let's be clear",
+    ",",
+    ",",
+    "Bottom line:",
+    "The agent ignored the lint config."
+   ],
+   "test_text": "It's worth noting that the agent ignored the lint config."
+  },
+  {
+   "section": "Trailing -ing clause (2026-12-30)",
+   "category": "bank entry: Trailing -ing clause (2026-12-30)",
+   "phrases": [
+    "The update renames the tool, highlighting its importance."
+   ],
+   "test_text": "The update renames the tool, highlighting its importance."
+  },
+  {
+   "section": "\"Not just X, but also Y\" (2026-12-30)",
+   "category": "bank entry: \"Not just X, but also Y\" (2026-12-30)",
+   "phrases": [
+    "Not just X, but also Y"
+   ],
+   "test_text": "Not just X, but also Y"
+  },
+  {
+   "section": "\"Not just X, but also Y\" (2026-12-30)",
+   "category": "bank entry: \"Not just X, but also Y\" (2026-12-30)",
+   "phrases": [
+    "The course is not just about RAG, but also about agents.",
+    "The course covers RAG and agents."
+   ],
+   "test_text": "The course is not just about RAG, but also about agents."
+  },
+  {
+   "section": "Dramatic reveal filler (2026-12-30)",
+   "category": "bank entry: Dramatic reveal filler (2026-12-30)",
+   "phrases": [
+    "Here's the catch: the API needs a paid key.",
+    "here's the catch"
+   ],
+   "test_text": "Here's the catch: the API needs a paid key."
+  },
+  {
+   "section": "Announcement templates (2026-12-30)",
+   "category": "bank entry: Announcement templates (2026-12-30)",
+   "phrases": [
+    "Join us live on Thursday.",
+    "joins the podcast to talk about",
+    "Join us live on",
+    "We will cover"
+   ],
+   "test_text": "joins the podcast to talk about"
+  },
+  {
+   "section": "Loop as a vague metaphor (2026-12-30)",
+   "category": "bank entry: Loop as a vague metaphor (2026-12-30)",
+   "phrases": [
+    "The full loop has four stages.",
+    "Loop",
+    "loop",
+    "feedback loop",
+    "The weekly workflow has four stages.",
+    ","
+   ],
+   "test_text": "The weekly workflow has four stages."
+  },
+  {
+   "section": "Live-session framing in workshop write-ups (2026-12-30)",
+   "category": "bank entry: Live-session framing in workshop write-ups (2026-12-30)",
+   "phrases": [
+    "In the live session, we built a snake game.",
+    "audience member",
+    "in the live session",
+    "the live build"
+   ],
+   "test_text": "In the live session, we built a snake game."
   }
  ]
 }
