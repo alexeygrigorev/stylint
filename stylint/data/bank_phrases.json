@@ -836,7 +836,8 @@
     "the system decides",
     "the course takes you through the project",
     "the newsletter wants you to sign up",
-    "A window that's too small cuts the answer off from its context."
+    "A window that's too small cuts the answer off from its context.",
+    "the number sits inside that quote"
    ],
    "test_text": "If the first place needs you every day, don't start a second one."
   },
@@ -1011,6 +1012,27 @@
     "the live build"
    ],
    "test_text": "In the live session, we built a snake game."
+  },
+  {
+   "section": "Referring back with \"above\" (2026-12-30)",
+   "category": "bank entry: Referring back with \"above\" (2026-12-30)",
+   "phrases": [
+    "above"
+   ],
+   "test_text": "above"
+  },
+  {
+   "section": "Referring back with \"above\" (2026-12-30)",
+   "category": "bank entry: Referring back with \"above\" (2026-12-30)",
+   "phrases": [
+    "The rate above covers the recording.",
+    "Above",
+    "above",
+    "the rate above",
+    ",",
+    "this"
+   ],
+   "test_text": "The rate above covers the recording."
   }
  ]
 }
