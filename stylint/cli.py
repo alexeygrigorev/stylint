@@ -178,8 +178,8 @@ def parse_args() -> argparse.Namespace:
         "--slop",
         action="store_true",
         help=(
-            "Enable local ONNX slop detection (VoightKampffLabs/voi-slop-detect-380M) "
-            "and clear-trigger analysis. Off by default. Requires the "
+            "Enable local ONNX slop detection (the programme's own detector, "
+            "Arm 13d) and clear-trigger analysis. Off by default. Requires the "
             "optional extra: pip install \"stylint[slop]\"."
         ),
     )
@@ -189,7 +189,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         metavar="FLOAT",
         help=(
-            "Fail --slop when score >= FLOAT (default 0.10, or slop_threshold "
+            "Fail --slop when score >= FLOAT (default 0.20, or slop_threshold "
             "in config). Must be in (0, 1]."
         ),
     )
@@ -395,7 +395,7 @@ def _check_pages(
     ignore_tags,
     effective_off,
     slop=False,
-    slop_threshold=0.10,
+    slop_threshold=0.20,
 ):
     findings = []
     for root, page in pages:

@@ -278,7 +278,7 @@ AI authorship.
 
 ## Local slop detection (`--slop`)
 
-Install the optional `slop` extra to score text locally on CPU with `VoightKampffLabs/voi-slop-detect-380M` (quantized ONNX):
+Install the optional `slop` extra to score text locally on CPU with the programme's own detector (Arm 13d, ONNX):
 
 ```bash
 pip install "stylint[slop]"
@@ -286,7 +286,7 @@ stylint --slop path/to/post.md
 stylint --slop --slop-threshold 0.25 docs/
 ```
 
-When a file's score meets or exceeds the threshold (default `0.10`), `stylint` emits a `slop-score` finding and runs hierarchical leave-one-out ablation (`slop-trigger` findings) to pinpoint the exact sentences or paragraphs driving the score. The finding also names the model revision. Weights are pinned to a Hugging Face commit (v6, 17 Nov 2026) so scores stay stable; override with `STYLINT_SLOP_REVISION`. Files are stored under `~/.cache/stylint/voi-slop-detect-380M/<revision>`. A matching shared install at `~/.local/share/slop-detect/model` is reused; an older copy there is left in place and used only if the pinned revision cannot be loaded. `STYLINT_SLOP_MODEL_DIR` still points at an explicit directory.
+When a file's score meets or exceeds the threshold (default `0.20`), `stylint` emits a `slop-score` finding and runs hierarchical leave-one-out ablation (`slop-trigger` findings) to pinpoint the exact sentences or paragraphs driving the score. The finding also names the model revision. The weights are a local export installed by `bots-management/tools/slop-detect/install.sh` and pinned by the `REVISION` stamp in the model directory (`own-detector-arm13d-merged2s779`); override with `STYLINT_SLOP_REVISION`. The shared install at `~/.local/share/slop-detect/model` is the normal source; an older copy there is left in place and used only if the pinned revision cannot be loaded. `STYLINT_SLOP_MODEL_DIR` still points at an explicit directory. Until 31 Dec 2026 this scorer ran the external `voi-slop-detect-380M`; scores from the two instruments are not comparable, and the voi weights under `~/.cache/stylint/` are preserved but no longer loaded.
 
 ### Phrase highlighter (`--highlight`)
 

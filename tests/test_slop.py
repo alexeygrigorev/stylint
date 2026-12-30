@@ -107,7 +107,7 @@ def test_missing_model_files_without_download_raises(monkeypatch, tmp_path):
     with pytest.raises(slop.SlopUnavailableError) as exc:
         slop._load_engine(model_dir=tmp_path, download=False)
 
-    assert "model_quantized.onnx" in str(exc.value)
+    assert "model.onnx" in str(exc.value)
 
 
 def test_resolve_model_dir_env_and_shared_fallback(monkeypatch, tmp_path):
@@ -152,27 +152,13 @@ def test_resolve_falls_back_to_older_shared_copy(monkeypatch, tmp_path):
     assert slop.resolve_fallback_model_dir() == shared
 
 
-def test_ensure_downloads_pinned_revision(monkeypatch, tmp_path):
-    monkeypatch.setattr(slop, "_ENGINE", None)
-    calls: list[tuple[str, str]] = []
-
-    def fake_download(repo_id, rel_file, revision=None):
-        calls.append((repo_id, rel_file, revision))
-        src = tmp_path / "hf" / rel_file.replace("/", "_")
-        src.parent.mkdir(parents=True, exist_ok=True)
-        src.write_text(rel_file)
-        return str(src)
-
-    import types, sys
-    hub = types.SimpleNamespace(hf_hub_download=fake_download)
-    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
-
+def test_ensure_missing_files_raises_with_install_hint(tmp_path):
+    # The own detector is a local export: no download happens, missing
+    # files raise with the install hint instead.
     dest = tmp_path / "fresh"
-    slop._ensure_model_files(dest, download=True, revision=slop.DEFAULT_REVISION)
-    assert (dest / slop.REVISION_FILENAME).read_text().strip() == slop.DEFAULT_REVISION
-    assert {rel for _, rel, _ in calls} == set(slop.MODEL_FILES)
-    assert all(rev == slop.DEFAULT_REVISION for _, _, rev in calls)
-    assert (dest / "model_quantized.onnx").is_file()
+    with pytest.raises(slop.SlopUnavailableError, match="install"):
+        slop._ensure_model_files(dest, download=True, revision=slop.DEFAULT_REVISION)
+    assert not dest.exists() or not any(dest.iterdir())
 
 
 def test_ensure_does_not_overwrite_other_revision(tmp_path):
@@ -183,13 +169,13 @@ def test_ensure_does_not_overwrite_other_revision(tmp_path):
     (dest / slop.REVISION_FILENAME).write_text("oldrev\n")
     with pytest.raises(slop.SlopUnavailableError, match="not revision"):
         slop._ensure_model_files(dest, download=True, revision=slop.DEFAULT_REVISION)
-    assert (dest / "model_quantized.onnx").read_text() == "keep"
+    assert (dest / "model.onnx").read_text() == "keep"
 
 
 def test_model_label_reads_revision_file(tmp_path):
     (tmp_path / slop.REVISION_FILENAME).write_text(slop.DEFAULT_REVISION + "\n")
     engine = _make_engine(lambda toks: -3.0, tmp_path)
-    assert slop.model_label(engine) == f"{slop.REPO_ID}@{slop.DEFAULT_REVISION}"
+    assert slop.model_label(engine) == slop.DEFAULT_REVISION
 
 
 def test_score_text_strips_code_fences_and_chunks_long_text():

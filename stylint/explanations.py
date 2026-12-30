@@ -765,9 +765,9 @@ _EXPLANATIONS: dict[str, Explanation] = {
     ),
     Tag.SLOP_SCORE.value: _E(
         Tag.SLOP_SCORE.value, "AI slop classifier score",
-        "The document's score from VoightKampffLabs/voi-slop-detect-380M "
-        "(quantized ONNX model, CPU) met or exceeded the threshold (default "
-        "0.10). Runs only with --slop enabled, which requires the optional "
+        "The document's score from the programme's own detector (Arm 13d, "
+        "ONNX model, CPU) met or exceeded the threshold (default "
+        "0.20). Runs only with --slop enabled, which requires the optional "
         "'stylint[slop]' extra. Rewrite flagged passages in plain, concrete "
         "prose.",
         (
@@ -779,7 +779,7 @@ _EXPLANATIONS: dict[str, Explanation] = {
     Tag.SLOP_TRIGGER.value: _E(
         Tag.SLOP_TRIGGER.value, "Clear-trigger passage for slop score",
         "A sentence or paragraph identified by leave-one-out ablation as "
-        "driving up the VoightKampffLabs/voi-slop-detect-380M slop score. "
+        "driving up the own detector's (Arm 13d) slop score. "
         "Removing or rewriting this specific passage lowers the document's "
         "slop score.",
         (

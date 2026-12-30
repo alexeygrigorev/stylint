@@ -17,9 +17,9 @@ Method (deletion occlusion, on the classifier logit, per 510-token chunk):
 
 Deletion is done in token space (tokens of the deleted words are dropped), so
 the text is tokenized once. Only the chunk being varied is rescored. By
-default only the highest-scoring chunk is analyzed, since the document score
-is the max over chunks; ``all_chunks=True`` analyzes every chunk and damps
-each chunk's weights by its own score.
+default only the highest-scoring chunk is analyzed, since it dominates the
+document score (a log-sum-exp-mean over chunk logits); ``all_chunks=True``
+analyzes every chunk and damps each chunk's weights by its own score.
 
 Validated on 40 texts scoring >= 0.75: deleting the top 1/3/5 phrases drops
 the score by 0.072/0.135/0.173, against 0.020/0.044/0.072 for random spans of
@@ -37,7 +37,14 @@ import re
 import time
 from typing import Any, Callable
 
-from .slop import CHUNK_TOKENS, FENCE_RE, MAX_CHUNKS, _classify_band, _load_engine
+from .slop import (
+    CHUNK_TOKENS,
+    FENCE_RE,
+    MAX_CHUNKS,
+    _classify_band,
+    _load_engine,
+    aggregate_chunk_logits,
+)
 
 COARSE_WINDOWS = ((4, 2), (8, 4))  # (window words, stride)
 FINE_WINDOWS = (2, 3, 5)
@@ -340,7 +347,7 @@ def highlight_text(
         return HighlightResult(0.0, -20.0, "human", [], seconds=time.time() - t0)
 
     base = score([doc.seq(c) for c in range(len(doc.chunks))])
-    doc_logit = max(base)
+    doc_logit = aggregate_chunk_logits(base)
     if not doc.words:  # only code fences
         score_ = _sigmoid(doc_logit)
         return HighlightResult(
@@ -392,9 +399,12 @@ def highlight_text(
                 owners.append(k)
         calls[1] = calls[0] + len(seqs)
         logits = score(seqs)
-        best = [-math.inf] * len(chosen)
+        by_owner: list[list[float]] = [[] for _ in chosen]
         for k, v in zip(owners, logits):
-            best[k] = max(best[k], v)
+            by_owner[k].append(v)
+        best = [
+            aggregate_chunk_logits(vs) if vs else -math.inf for vs in by_owner
+        ]
         deltas = [
             (_sigmoid(doc_logit) - _sigmoid(b), doc_logit - b) if b > -math.inf else (None, None)
             for b in best

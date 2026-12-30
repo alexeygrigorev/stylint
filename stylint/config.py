@@ -46,7 +46,7 @@ class Config:
     exclude: list[str] = field(default_factory=list)
     smell_prompts: list[str] = field(default_factory=lambda: list(SMELL_PROMPTS))
     final_steps: list[str] = field(default_factory=list)
-    slop_threshold: float = 0.10
+    slop_threshold: float = 0.20
     source: Path | None = None
 
 
