@@ -187,6 +187,12 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         "bank: 'The pattern that works is' (2026-12-23)",
     ),
     _p(
+        "judge-holds-verdict",
+        "animate action attributed to an inanimate subject: a system presented as holding or changing a verdict",
+        r"\b(?:judge\s+(?:never\s+)?(?:changes?|holds?|keeps?)\s+its\s+(?:verdict|mind)\b|verdict\s+changes\b)",
+        "bank: 'A judge presented as holding and changing its verdict' (2026-12-31)",
+    ),
+    _p(
         "framing-device",
         "framing device instead of a concrete answer",
         r"\ba useful test is\b",

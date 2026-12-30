@@ -842,6 +842,16 @@
    "test_text": "If the first place needs you every day, don't start a second one."
   },
   {
+   "section": "A judge presented as holding and changing its verdict",
+   "category": "bank entry: A judge presented as holding and changing its verdict",
+   "phrases": [
+    "An LLM judge never changes its verdict on its own.",
+    "never changes its mind",
+    "never changes its verdict"
+   ],
+   "test_text": "An LLM judge never changes its verdict on its own."
+  },
+  {
    "section": "\"The point still stands\"",
    "category": "bank entry: \"The point still stands\"",
    "phrases": [
