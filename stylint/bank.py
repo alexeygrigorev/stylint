@@ -338,6 +338,13 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         "bank: 'This article also writes' (2026-12-26); an article does not write anything, a person does",
     ),
     _p(
+        "document-carries",
+        ANIMACY_CATEGORY,
+        r"\b(?:pages?|articles?|texts?|chapters?|sections?)"
+        r"\s+(?:also\s+)?carr(?:y|ies|ied|ying)\b",
+        "bank: animacy entry (2026-12-31), 'The page carries a Python example'; a page carries nothing, the example is on the page; subject-restricted because 'carry' is dual-use (a bag or a student carrying something is not flagged)",
+    ),
+    _p(
         "point-still-stands",
         ANIMACY_CATEGORY,
         r"\b(?:the|my|that|this)\s+(?:[\w'-]+\s+)?point\s+"

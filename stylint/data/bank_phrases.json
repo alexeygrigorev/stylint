@@ -837,7 +837,8 @@
     "the course takes you through the project",
     "the newsletter wants you to sign up",
     "A window that's too small cuts the answer off from its context.",
-    "the number sits inside that quote"
+    "the number sits inside that quote",
+    "The page carries a Python example with scipy linkage."
    ],
    "test_text": "If the first place needs you every day, don't start a second one."
   },
@@ -1120,6 +1121,14 @@
     "this"
    ],
    "test_text": "The rate above covers the recording."
+  },
+  {
+   "section": "Explanation that only restates the claim (2026-12-31)",
+   "category": "bank entry: Explanation that only restates the claim (2026-12-31)",
+   "phrases": [
+    "—"
+   ],
+   "test_text": "—"
   }
  ]
 }
