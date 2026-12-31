@@ -55,6 +55,85 @@ def test_allowlist_suppresses_predicate_idioms():
     assert _tags("the migration is done") == []
 
 
+PASSIVE_FIXTURES = [
+    "The file was deleted by the script.",
+    "Mistakes were made.",
+    "The report was quietly reviewed by Ana.",
+    "The issue is being investigated.",
+    "The files have been archived.",
+    "The package will be delivered tomorrow.",
+    "The server got restarted by the script.",
+    "He got promoted last year.",
+    "The proposal gets reviewed every week.",
+    "The cake was eaten by the children.",
+    "The house was built in 1900.",
+    "The song was sung by the choir.",
+    "The letter was written.",
+    "The results are shown below.",
+    "The window was broken by the ball.",
+    "The data was stored in Berlin.",
+    "The report was finished by Ana.",
+    "The window got broken by the ball.",
+    "The applicants are invited to apply.",
+    "The book was translated into French.",
+    "The files get uploaded every night.",
+    "The files are uploaded every night.",
+]
+
+
+@_needs_nltk
+@pytest.mark.parametrize("line", PASSIVE_FIXTURES)
+def test_passive_fixtures_fire(line):
+    findings = nlp.check_line(line)
+    assert [f.tag for f in findings] == [Tag.PASSIVE_VOICE]
+    assert findings[0].start >= 0
+    assert line[findings[0].start:findings[0].end] == findings[0].span
+
+
+NON_PASSIVE_CONTROLS = [
+    "The script deletes the file.",
+    "The engineer has deleted the file.",
+    "The door is closed.",
+    "The pipeline is based on a queue.",
+    "The migration is done.",
+    "The team is interested in the result.",
+    "The report is finished.",
+    "The students were seated.",
+    "She was dressed in black.",
+    "The machine is broken.",
+    "The closed door blocked the hall.",
+    "She got the report written by Ana.",
+    "The team got a new manager.",
+    "The child got tired.",
+    "The door is locked.",
+    "The shop is closed on Sundays.",
+]
+
+
+@_needs_nltk
+@pytest.mark.parametrize("line", NON_PASSIVE_CONTROLS)
+def test_non_passive_controls_do_not_fire(line):
+    assert nlp.check_line(line) == []
+
+
+@_needs_nltk
+def test_passive_span_includes_by_agent():
+    line = "The file was deleted by the script."
+    finding = nlp.check_line(line)[0]
+    assert finding.span == "was deleted by the script"
+    assert line[finding.start:finding.end] == finding.span
+
+
+@_needs_nltk
+def test_passive_span_covers_multiple_constructions():
+    line = "The data was stored in Berlin and was reviewed by Ana."
+    findings = nlp.check_line(line)
+    assert [f.span for f in findings] == [
+        "was stored",
+        "was reviewed by Ana",
+    ]
+
+
 def test_blank_line_does_not_touch_engine(monkeypatch):
     # check_line on empty/whitespace must short-circuit before loading.
     called = {"n": 0}

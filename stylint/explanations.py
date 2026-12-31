@@ -756,11 +756,16 @@ _EXPLANATIONS: dict[str, Explanation] = {
     Tag.PASSIVE_VOICE.value: _E(
         Tag.PASSIVE_VOICE.value, "Passive voice",
         "A passive-voice construction appears (detected by an NLP tagger). "
-        "This check only runs with --nlp enabled, which requires the optional "
-        "'nltk' dependency. Rewrite in active voice.",
+        "The check covers be-passives and get-passives, with or without a "
+        "by-agent, and suppresses stative participles without a by-agent "
+        "('the door is closed'). This check only runs with --nlp enabled, "
+        "which requires the optional 'nltk' dependency. Rewrite in active "
+        "voice in most cases: name who does the action.",
         (
             ("The file was deleted by the script.",
              "The script deleted the file."),
+            ("The server got restarted by the script.",
+             "The script restarted the server."),
         ),
     ),
     Tag.SLOP_SCORE.value: _E(
