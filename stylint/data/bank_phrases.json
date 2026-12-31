@@ -852,6 +852,24 @@
    "test_text": "An LLM judge never changes its verdict on its own."
   },
   {
+   "section": "\"Reach its audience\"",
+   "category": "bank entry: \"Reach its audience\"",
+   "phrases": [
+    "Reach its audience"
+   ],
+   "test_text": "Reach its audience"
+  },
+  {
+   "section": "\"Reach its audience\"",
+   "category": "bank entry: \"Reach its audience\"",
+   "phrases": [
+    "Reach its audience",
+    "the book would not reach its audience with us.",
+    "almost nobody in our community runs Windows workloads, so the book is not a fit for our readers."
+   ],
+   "test_text": "almost nobody in our community runs Windows workloads, so the book is not a fit for our readers."
+  },
+  {
    "section": "\"The topic fits\"",
    "category": "bank entry: \"The topic fits\"",
    "phrases": [
@@ -868,7 +886,8 @@
     "Fits",
     "The topic is a good fit.",
     "you mentioned",
-    "I will take it from here"
+    "I will take it from here",
+    "whether one of the options fits your plans"
    ],
    "test_text": "The topic fits. Please send the detailed abstract you mentioned."
   },

@@ -424,6 +424,12 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         "bank: category 'metaphor' (2026-12-17), 'check stays quiet'",
     ),
     _p(
+        "reach-its-audience",
+        "stock marketing phrase: a work 'reaching its audience' instead of the plain fact about the readers",
+        r"\breach(?:es|ed|ing)? (?:its|their|the) audience\b",
+        "bank: 'Reach its audience' (2026-12-31); plain form names the readers and what they do",
+    ),
+    _p(
         "clipped-fits-verdict",
         "clipped 'fits' verdict: a bare 'fits' standing in for a stated judgement",
         r"\b(?:topic|option|options|format|proposal|idea|session|talk|plan|plans) fits\b"
