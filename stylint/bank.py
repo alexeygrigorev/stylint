@@ -430,6 +430,13 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         "bank: 'Reach its audience' (2026-12-31), animacy class per Alexey; plain form names the readers and what they do",
     ),
     _p(
+        "name-the-x",
+        "'name' used as a verb for 'state what it is': the empty instruction formula",
+        r"\bplease name (?:the|a|your)\b"
+        r"|(?:^|[.!?]\s)name the [\w'-]+\b",
+        "bank: 'Please name the wrong claim' (2026-12-31); Alexey's generalization: 'Name X is usually slop'; plain form says what the thing is",
+    ),
+    _p(
         "clipped-fits-verdict",
         "clipped 'fits' verdict: a bare 'fits' standing in for a stated judgement",
         r"\b(?:topic|option|options|format|proposal|idea|session|talk|plan|plans) fits\b"
