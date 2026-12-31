@@ -1,5 +1,5 @@
 {
- "generated_from": "/home/hatch/workspace/bots-management-repo/.agents/skills/slop-bank/references/slop-examples.md",
+ "generated_from": "/home/hatch/workspace/mira-curriculum/bm/.agents/skills/slop-bank/references/slop-examples.md",
  "generator": "stylint tools/bank_build.py",
  "entries": [
   {
@@ -866,8 +866,7 @@
     "Please name the wrong claim",
     "For each example, please name the wrong claim or the unsupported assumption in the AI-generated answer.",
     "name",
-    "state what it is",
-    "say what the wrong claim in the answer is."
+    "state what it is"
    ],
    "test_text": "For each example, please name the wrong claim or the unsupported assumption in the AI-generated answer."
   },
@@ -904,10 +903,9 @@
     "Reach its audience",
     "the book would not reach its audience with us.",
     "the number sits inside that quote",
-    "the point still stands",
-    "almost nobody in our community runs Windows workloads, so the book is not a fit for our readers."
+    "the point still stands"
    ],
-   "test_text": "almost nobody in our community runs Windows workloads, so the book is not a fit for our readers."
+   "test_text": "the book would not reach its audience with us."
   },
   {
    "section": "\"The topic fits\"",
@@ -924,7 +922,6 @@
     "The topic fits",
     "The topic fits. Please send the detailed abstract you mentioned.",
     "Fits",
-    "The topic is a good fit.",
     "you mentioned",
     "I will take it from here",
     "whether one of the options fits your plans"
