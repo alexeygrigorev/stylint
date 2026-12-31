@@ -1,5 +1,5 @@
 {
- "generated_from": "/home/hatch/workspace/mira-curriculum/bm/.agents/skills/slop-bank/references/slop-examples.md",
+ "generated_from": "/home/hatch/workspace/bots-management-repo/.agents/skills/slop-bank/references/slop-examples.md",
  "generator": "stylint tools/bank_build.py",
  "entries": [
   {
@@ -850,6 +850,27 @@
     "never changes its verdict"
    ],
    "test_text": "An LLM judge never changes its verdict on its own."
+  },
+  {
+   "section": "\"The topic fits\"",
+   "category": "bank entry: \"The topic fits\"",
+   "phrases": [
+    "The topic fits"
+   ],
+   "test_text": "The topic fits"
+  },
+  {
+   "section": "\"The topic fits\"",
+   "category": "bank entry: \"The topic fits\"",
+   "phrases": [
+    "The topic fits",
+    "The topic fits. Please send the detailed abstract you mentioned.",
+    "Fits",
+    "The topic is a good fit.",
+    "you mentioned",
+    "I will take it from here"
+   ],
+   "test_text": "The topic fits. Please send the detailed abstract you mentioned."
   },
   {
    "section": "\"The point still stands\"",

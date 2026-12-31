@@ -423,6 +423,13 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
         r"(?:stays?|stayed|remains?|remained)\s+quiet\b",
         "bank: category 'metaphor' (2026-12-17), 'check stays quiet'",
     ),
+    _p(
+        "clipped-fits-verdict",
+        "clipped 'fits' verdict: a bare 'fits' standing in for a stated judgement",
+        r"\b(?:topic|option|options|format|proposal|idea|session|talk|plan|plans) fits\b"
+        r"|\bfits (?:your|our|their|the) (?:plans|schedule|needs|timeline)\b",
+        "bank: 'The topic fits' (2026-12-31); the replacement states the judgement plainly: 'The topic is a good fit'",
+    ),
 )
 
 
