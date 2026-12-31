@@ -852,6 +852,24 @@
    "test_text": "An LLM judge never changes its verdict on its own."
   },
   {
+   "section": "\"The wrong answer a practitioner should catch in each one\"",
+   "category": "bank entry: \"The wrong answer a practitioner should catch in each one\"",
+   "phrases": [
+    "The wrong answer a practitioner should catch in each one"
+   ],
+   "test_text": "The wrong answer a practitioner should catch in each one"
+  },
+  {
+   "section": "\"The wrong answer a practitioner should catch in each one\"",
+   "category": "bank entry: \"The wrong answer a practitioner should catch in each one\"",
+   "phrases": [
+    "The wrong answer a practitioner should catch in each one",
+    "Could you send me two or three concrete examples you would walk through in the episode, with the unsupported assumption or wrong answer a practitioner should catch in each one?",
+    "what the answer gets wrong in each one, and how a practitioner spots it."
+   ],
+   "test_text": "Could you send me two or three concrete examples you would walk through in the episode, with the unsupported assumption or wrong answer a practitioner should catch in each one?"
+  },
+  {
    "section": "\"Reach its audience\"",
    "category": "bank entry: \"Reach its audience\"",
    "phrases": [
