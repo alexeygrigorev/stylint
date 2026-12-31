@@ -852,6 +852,26 @@
    "test_text": "An LLM judge never changes its verdict on its own."
   },
   {
+   "section": "\"Please name the wrong claim\"",
+   "category": "bank entry: \"Please name the wrong claim\"",
+   "phrases": [
+    "Please name the wrong claim"
+   ],
+   "test_text": "Please name the wrong claim"
+  },
+  {
+   "section": "\"Please name the wrong claim\"",
+   "category": "bank entry: \"Please name the wrong claim\"",
+   "phrases": [
+    "Please name the wrong claim",
+    "For each example, please name the wrong claim or the unsupported assumption in the AI-generated answer.",
+    "name",
+    "state what it is",
+    "say what the wrong claim in the answer is."
+   ],
+   "test_text": "For each example, please name the wrong claim or the unsupported assumption in the AI-generated answer."
+  },
+  {
    "section": "\"The wrong answer a practitioner should catch in each one\"",
    "category": "bank entry: \"The wrong answer a practitioner should catch in each one\"",
    "phrases": [
@@ -865,7 +885,7 @@
    "phrases": [
     "The wrong answer a practitioner should catch in each one",
     "Could you send me two or three concrete examples you would walk through in the episode, with the unsupported assumption or wrong answer a practitioner should catch in each one?",
-    "what the answer gets wrong in each one, and how a practitioner spots it."
+    "what the AI-generated answer gets wrong"
    ],
    "test_text": "Could you send me two or three concrete examples you would walk through in the episode, with the unsupported assumption or wrong answer a practitioner should catch in each one?"
   },
