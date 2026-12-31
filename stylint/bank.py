@@ -425,9 +425,9 @@ GENERALIZED_PATTERNS: tuple[BankPattern, ...] = (
     ),
     _p(
         "reach-its-audience",
-        "stock marketing phrase: a work 'reaching its audience' instead of the plain fact about the readers",
+        "animate action attributed to an inanimate subject: a work 'reaching' its audience",
         r"\breach(?:es|ed|ing)? (?:its|their|the) audience\b",
-        "bank: 'Reach its audience' (2026-12-31); plain form names the readers and what they do",
+        "bank: 'Reach its audience' (2026-12-31), animacy class per Alexey; plain form names the readers and what they do",
     ),
     _p(
         "clipped-fits-verdict",
