@@ -1,5 +1,5 @@
 {
- "generated_from": "/home/hatch/workspace/mira-curriculum/bm/.agents/skills/slop-bank/references/slop-examples.md",
+ "generated_from": "/home/hatch/workspace/bots-management-repo/.agents/skills/slop-bank/references/slop-examples.md",
  "generator": "stylint tools/bank_build.py",
  "entries": [
   {
@@ -907,6 +907,25 @@
     "the point still stands"
    ],
    "test_text": "the book would not reach its audience with us."
+  },
+  {
+   "section": "\"Two formats cover this kind of request\"",
+   "category": "bank entry: \"Two formats cover this kind of request\"",
+   "phrases": [
+    "Two formats cover this kind of request"
+   ],
+   "test_text": "Two formats cover this kind of request"
+  },
+  {
+   "section": "\"Two formats cover this kind of request\"",
+   "category": "bank entry: \"Two formats cover this kind of request\"",
+   "phrases": [
+    "Two formats cover this kind of request",
+    "Two formats cover this kind of request.",
+    "reach its audience",
+    "the point still stands"
+   ],
+   "test_text": "Two formats cover this kind of request."
   },
   {
    "section": "\"The topic fits\"",
