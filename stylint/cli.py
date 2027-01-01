@@ -560,12 +560,25 @@ def _run_highlight(args: argparse.Namespace) -> int:
 
 
 def _bank_hits_for(text: str, args: argparse.Namespace):
-    """Bank hits for a text, honouring an optional --bank live parse."""
+    """Bank hits for a text, honouring an optional --bank live parse.
+
+    The learned highlighter is the primary source: when it answers,
+    its spans are the hits. When it is disabled, unreachable or in
+    error, the pattern highlighter answers exactly as before. An
+    explicit --bank live parse is a deliberate choice of the pattern
+    path and skips the learned call.
+    """
     from .bank import find_bank_hits, parse_bank
 
     entries = None
     if getattr(args, "bank", None):
         entries = parse_bank(Path(args.bank).read_text(encoding="utf-8"))
+        return find_bank_hits(text, entries)
+    from .learned import learned_hits
+
+    hits = learned_hits(text)
+    if hits is not None:
+        return hits
     return find_bank_hits(text, entries)
 
 
