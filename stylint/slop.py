@@ -24,6 +24,15 @@ Design notes:
 - When a file's score meets or exceeds the threshold, runs hierarchical
   leave-one-out (ablation) clear-trigger analysis to pinpoint the exact
   sentences or paragraphs driving the score.
+- Length router (Alexey's decision, 2 Jan 2027): a text of at most 300
+  words is scored by the short-text model Arm S1r6
+  (``own-detector-arms1r6-short-s778``), installed as ``model-short``
+  next to the Arm 13d model dir; a longer text is scored by Arm 13d.
+  If the short model is not installed or fails to load, short texts
+  fall back to Arm 13d and the finding's model label names Arm 13d:
+  a fallback is never labelled as S1r6. Within one ``check_slop``
+  call the document's routed engine also scores the ablation
+  sub-texts, so trigger deltas stay on one instrument.
 """
 
 from __future__ import annotations
@@ -46,6 +55,13 @@ MODEL_NAME = "own-detector-arm13d"
 # Revision stamp written by tools/slop-detect/install.sh next to the Arm 13d
 # weights. Override with STYLINT_SLOP_REVISION (another local export stamp).
 DEFAULT_REVISION = "own-detector-arm13d-merged2s779"
+SHORT_MODEL_NAME = "own-detector-arms1r6"
+# Revision stamp of the short-text model (Arm S1r6) in its model-short
+# directory. Override with STYLINT_SLOP_SHORT_REVISION.
+DEFAULT_SHORT_REVISION = "own-detector-arms1r6-short-s778"
+# Length router boundary (STATE A519): at most this many words routes to
+# the short model, above it to Arm 13d.
+ROUTER_MAX_WORDS = 300
 REVISION_FILENAME = "REVISION"
 REQUIRED_LOCAL_FILES = (
     "model.onnx",
@@ -98,6 +114,9 @@ class SlopScore:
     chunks: int
     chunk_scores: tuple[float, ...]
     band: str
+    # REVISION stamp of the model that produced the score ("" when the
+    # score did not come from a model, e.g. the empty-text early return).
+    model: str = ""
 
 
 @dataclass(frozen=True)
@@ -126,6 +145,14 @@ class _ProseBlock:
 def requested_revision() -> str:
     """Return the model revision stylint should load."""
     return os.environ.get("STYLINT_SLOP_REVISION", "").strip() or DEFAULT_REVISION
+
+
+def requested_short_revision() -> str:
+    """Return the short-model revision the router should load."""
+    return (
+        os.environ.get("STYLINT_SLOP_SHORT_REVISION", "").strip()
+        or DEFAULT_SHORT_REVISION
+    )
 
 
 def _has_required_files(model_dir: Path) -> bool:
@@ -304,6 +331,83 @@ def _load_engine(model_dir: Path | None = None, *, download: bool = True):
     ) from last_error
 
 
+# Cached short-model engine (Arm S1r6), loaded lazily by the router.
+_SHORT_ENGINE: tuple[Any, Any, Any, dict[str, float], Path] | None = None
+_SHORT_ENGINE_TRIED = False
+
+
+def _short_model_dir() -> Path | None:
+    """Return the directory holding the short model (Arm S1r6), if usable.
+
+    Precedence: STYLINT_SLOP_SHORT_MODEL_DIR or SLOP_DETECT_SHORT_MODEL_DIR,
+    then ``model-short`` next to the resolved Arm 13d model dir, then the
+    shared install's ``model-short``. A directory counts only when it holds
+    the required files stamped with the requested short revision; anything
+    else returns None and the router falls back to Arm 13d.
+    """
+    for env_var in ("STYLINT_SLOP_SHORT_MODEL_DIR", "SLOP_DETECT_SHORT_MODEL_DIR"):
+        override = os.environ.get(env_var, "").strip()
+        if override:
+            candidate = Path(override).expanduser()
+            return candidate if _dir_is_revision(
+                candidate, requested_short_revision()) else None
+
+    revision = requested_short_revision()
+    candidates: list[Path] = []
+    try:
+        candidates.append(resolve_model_dir().parent / "model-short")
+    except Exception:
+        pass
+    candidates.append(_shared_model_dir().parent / "model-short")
+    for candidate in candidates:
+        if _dir_is_revision(candidate, revision):
+            return candidate
+    return None
+
+
+def _load_short_engine():
+    """Load the short model (Arm S1r6), or return None when unavailable.
+
+    Unlike the Arm 13d engine, an unavailable short model is never an
+    error: the router falls back to Arm 13d and labels scores accordingly.
+    """
+    global _SHORT_ENGINE, _SHORT_ENGINE_TRIED
+    if _SHORT_ENGINE is not None:
+        return _SHORT_ENGINE
+    if _SHORT_ENGINE_TRIED:
+        return None
+    _SHORT_ENGINE_TRIED = True
+    model_dir = _short_model_dir()
+    if model_dir is None:
+        return None
+    try:
+        _SHORT_ENGINE = _bind_engine(model_dir)
+    except Exception:
+        _SHORT_ENGINE = None
+    return _SHORT_ENGINE
+
+
+def word_count(text: str) -> int:
+    return len(text.split())
+
+
+def _engine_for_text(text: str, engine: Any = None):
+    """Return the engine the length router assigns to ``text``.
+
+    An explicitly passed engine always wins. Otherwise a text of at most
+    ROUTER_MAX_WORDS words uses the short model when it is installed, and
+    every other text (and every short text when the short model is
+    unavailable) uses Arm 13d.
+    """
+    if engine is not None:
+        return engine
+    if word_count(text) <= ROUTER_MAX_WORDS:
+        short = _load_short_engine()
+        if short is not None:
+            return short
+    return _load_engine()
+
+
 def model_label(engine: Any = None) -> str:
     """Return a short model label for logs and findings."""
     directory: Path | None
@@ -360,16 +464,20 @@ def _bos_eos(model_dir: Path, tok: Any) -> tuple[int, int | None]:
 
 
 def score_text(text: str, *, engine: Any = None) -> SlopScore:
-    """Score ``text`` with the own detector (Arm 13d).
+    """Score ``text`` with the own detector the length router assigns.
 
-    Fenced code blocks are emptied as in training, and text longer than 510
-    tokens is scored in chunks (up to 40); per-chunk logits are aggregated
-    with log-sum-exp-mean (tau 4.0), the own detector's document rule.
+    A text of at most 300 words is scored by Arm S1r6 when the short model
+    is installed (Arm 13d otherwise); a longer text by Arm 13d. The result's
+    ``model`` stamp names the model that produced the score. Fenced code
+    blocks are emptied as in training, and text longer than 510 tokens is
+    scored in chunks (up to 40); per-chunk logits are aggregated with
+    log-sum-exp-mean (tau 4.0), the own detector's document rule.
     """
     if not text.strip():
         return SlopScore(0.0, 0.0, 0, (), "human")
 
-    np, tok, sess, bands, model_dir = engine if engine is not None else _load_engine()
+    eng = _engine_for_text(text, engine)
+    np, tok, sess, bands, model_dir = eng
     bos, eos = _bos_eos(model_dir, tok)
     cleaned = FENCE_RE.sub("```\n```", text)
     step = CHUNK_TOKENS - (1 if eos is not None else 0)
@@ -403,6 +511,7 @@ def score_text(text: str, *, engine: Any = None) -> SlopScore:
         chunks=len(zs),
         chunk_scores=chunk_scores,
         band=_classify_band(doc_score, bands),
+        model=model_label(eng),
     )
 
 
@@ -639,7 +748,7 @@ def check_slop(
     if not body.strip():
         return SlopScore(0.0, 0.0, 0, (), "human"), []
 
-    eng = engine if engine is not None else _load_engine()
+    eng = _engine_for_text(body, engine)
     result = score_text(body, engine=eng)
     if result.score < threshold:
         return result, []

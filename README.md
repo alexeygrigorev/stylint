@@ -288,6 +288,8 @@ stylint --slop --slop-threshold 0.25 docs/
 
 When a file's score meets or exceeds the threshold (default `0.20`), `stylint` emits a `slop-score` finding and runs hierarchical leave-one-out ablation (`slop-trigger` findings) to pinpoint the exact sentences or paragraphs driving the score. The finding also names the model revision. The weights are a local export installed by `bots-management/tools/slop-detect/install.sh` and pinned by the `REVISION` stamp in the model directory (`own-detector-arm13d-merged2s779`); override with `STYLINT_SLOP_REVISION`. The shared install at `~/.local/share/slop-detect/model` is the normal source; an older copy there is left in place and used only if the pinned revision cannot be loaded. `STYLINT_SLOP_MODEL_DIR` still points at an explicit directory. Until 31 Dec 2026 this scorer ran the external `voi-slop-detect-380M`; scores from the two instruments are not comparable, and the voi weights under `~/.cache/stylint/` are preserved but no longer loaded.
 
+Length router (from 2 Jan 2027, Alexey's decision): a file of at most 300 words is scored by the short-text model Arm S1r6 (`own-detector-arms1r6-short-s778`, installed as `model-short` next to the Arm 13d directory by the same installer; override with `STYLINT_SLOP_SHORT_REVISION` or `STYLINT_SLOP_SHORT_MODEL_DIR`), and a longer file by Arm 13d. The finding's model label names the model that actually scored the file. If the short model is not installed, short files fall back to Arm 13d and are labelled as Arm 13d.
+
 ### Phrase highlighter (`--highlight`)
 
 `slop-trigger` names whole sentences. `--highlight` goes down to phrases: it shows which words make the model read the text as AI.

@@ -348,3 +348,50 @@ def test_config_slop_threshold(tmp_path):
         parse_config({"slop_threshold": 1.5}, tmp_path / "pyproject.toml")
     with pytest.raises(ConfigError):
         parse_config({"slop_threshold": True}, tmp_path / "pyproject.toml")
+
+
+def _revision_dir(tmp_path: Path, name: str, revision: str) -> Path:
+    d = tmp_path / name
+    d.mkdir()
+    (d / "REVISION").write_text(revision + "\n", encoding="utf-8")
+    return d
+
+
+def test_router_short_text_uses_short_engine(monkeypatch, tmp_path):
+    primary_dir = _revision_dir(tmp_path, "model", slop.DEFAULT_REVISION)
+    short_dir = _revision_dir(tmp_path, "model-short", slop.DEFAULT_SHORT_REVISION)
+    primary = _make_engine(lambda tokens: 3.0, primary_dir)
+    short = _make_engine(lambda tokens: -3.0, short_dir)
+    monkeypatch.setattr(slop, "_load_engine", lambda *a, **k: primary)
+    monkeypatch.setattr(slop, "_load_short_engine", lambda: short)
+
+    res = slop.score_text("a short post with a few words")
+    assert res.score == pytest.approx(0.047, abs=0.01)
+    assert res.model == slop.DEFAULT_SHORT_REVISION
+
+    long_text = " ".join(["word"] * (slop.ROUTER_MAX_WORDS + 1))
+    res_long = slop.score_text(long_text)
+    assert res_long.score == pytest.approx(0.953, abs=0.01)
+    assert res_long.model == slop.DEFAULT_REVISION
+
+
+def test_router_falls_back_to_arm13d_when_short_unavailable(monkeypatch, tmp_path):
+    primary_dir = _revision_dir(tmp_path, "model", slop.DEFAULT_REVISION)
+    primary = _make_engine(lambda tokens: 3.0, primary_dir)
+    monkeypatch.setattr(slop, "_load_engine", lambda *a, **k: primary)
+    monkeypatch.setattr(slop, "_load_short_engine", lambda: None)
+
+    res = slop.score_text("a short post with a few words")
+    assert res.score == pytest.approx(0.953, abs=0.01)
+    # The fallback score is labelled as Arm 13d, never as the short model.
+    assert res.model == slop.DEFAULT_REVISION
+
+
+def test_router_explicit_engine_wins(monkeypatch, tmp_path):
+    primary_dir = _revision_dir(tmp_path, "model", slop.DEFAULT_REVISION)
+    primary = _make_engine(lambda tokens: 3.0, primary_dir)
+    monkeypatch.setattr(
+        slop, "_load_short_engine",
+        lambda: pytest.fail("router must not load the short engine"))
+    res = slop.score_text("short text", engine=primary)
+    assert res.model == slop.DEFAULT_REVISION
